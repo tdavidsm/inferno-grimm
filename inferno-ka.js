@@ -7,7 +7,7 @@ const styles=":root{color-scheme:dark;--ink:#0b080c;--paper:#eee4d6;--muted:#9b8
 document.body.innerHTML=shell;const style=document.createElement("style");style.textContent=styles;document.head.appendChild(style);
 const modules={};
 modules["simulation"]=(function(){
-/** Deterministic combat model. Coordinates are feet positions in a 1280Ã—720 arena. */
+/** Deterministic combat model. Coordinates are feet positions in a 1280\u00d7720 arena. */
 const WORLD={width:1536,height:864,ground:662.4,left:81.6,right:1454.4};
 const ATTACKS=['bats','dash','spikes','dive','pillars','plunge'];
 const GRIMM_SPEED=1.872;
@@ -522,13 +522,19 @@ const {SpriteRig} = modules["sprite-rig"];
 const {GRIMM_SHEETS,grimmSheet} = modules["grimm-sheets"];
 const fxFrames={bat:0,fire:3,spike:5,teleport:6,flame:7,slash:8,impact:9,soul:10,heal:11,mask:12,emptyMask:13,ember:14,candle:15,dust:10};
 async function loadAssets(embedded=null){
- if(embedded?.images){
-  const entries=await Promise.all(Object.entries(embedded.images).map(async([key,src])=>{const img=new Image();img.src=src;await img.decode();return[key,img];}));
-  return{...Object.fromEntries(entries),atlas:embedded.atlas};
- }
  const base=assetBase;
  const atlas=embedded?.atlas??await fetch(new URL('atlas.json',base)).then(r=>{if(!r.ok)throw Error('Sprite manifest failed to load');return r.json();});
  const files=[...['descending-dark','grimm-fireballs','grimm-ground-spike','arena','knight','grimm','effects','wings','shade-soul','abyss-shriek','fire-columns','shade-dash','inferno-fireball'].map(key=>[key,`${key}.${key==='arena'?'webp':'png'}`]),...GRIMM_SHEETS.map(key=>[`grimm-${key}`,`grimm-${key}.png`])];
+ const payload=window.infernoAssetData;
+ if(payload){
+  const entries=await Promise.all(files.map(async([key])=>{
+   const encoded=payload[key];if(!encoded)throw Error(`Sprite payload missing: ${key}`);
+   const binary=atob(encoded),bytes=new Uint8Array(binary.length);
+   for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+   return[key,await createImageBitmap(new Blob([bytes],{type:'image/webp'}))];
+  }));
+  return{...Object.fromEntries(entries),atlas};
+ }
  const entries=await Promise.all(files.map(async([key,file])=>{const img=new Image();img.src=new URL(file,base).href;await img.decode();return[key,img];}));return{...Object.fromEntries(entries),atlas};
 }
 class Renderer{
@@ -712,7 +718,7 @@ class Renderer{
  paintHud(game){
   const c=this.ctx,p=game.player,b=game.boss;c.save();c.shadowColor='#08050d';c.shadowBlur=12;this.effect('soul',68,64,77,.26+.74*p.soul/99);c.fillStyle='#e6dee6';c.font='13px Georgia';c.textAlign='center';c.fillText(String(p.soul),68,72);c.font='8px Arial';c.letterSpacing='2px';c.fillStyle='#aa93a4';c.fillText('SOUL',68,108);c.shadowBlur=0;c.strokeStyle='#745765';c.lineWidth=1;c.beginPath();c.arc(68,65,32,.6,Math.PI*2+.6);c.stroke();c.strokeStyle='#e0d9e7';c.lineWidth=2;c.beginPath();c.arc(68,65,32,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(.001,p.soul/99));c.stroke();
   for(let i=0;i<5;i++)this.effect(i<p.hp?'mask':'emptyMask',130+i*40,61,40,i<p.hp?1:.4);
-  if(['playing','paused','victory','won'].includes(game.mode)){c.textAlign='center';c.font='10px Georgia';c.letterSpacing='4px';c.fillStyle='#c4a4ac';c.fillText('INFERNO KING GRIMM',640,655);c.letterSpacing='0px';c.fillStyle='#38232d';c.fillRect(461,669,358,3);c.fillStyle='#ba5366';c.fillRect(461,669,358*b.hp/b.maxHp,3);c.fillStyle='#a8808c';c.font='12px Georgia';c.fillText('â—‡',448,675);c.fillText('â—‡',832,675);}c.restore();
+  if(['playing','paused','victory','won'].includes(game.mode)){c.textAlign='center';c.font='10px Georgia';c.letterSpacing='4px';c.fillStyle='#c4a4ac';c.fillText('INFERNO KING GRIMM',640,655);c.letterSpacing='0px';c.fillStyle='#38232d';c.fillRect(461,669,358,3);c.fillStyle='#ba5366';c.fillRect(461,669,358*b.hp/b.maxHp,3);c.fillStyle='#a8808c';c.font='12px Georgia';c.fillText('\u25c7',448,675);c.fillText('\u25c7',832,675);}c.restore();
  }
  introduction(t){const c=this.ctx,alpha=Math.min(clamp(t/.5,0,1),clamp((3.7-t)/.6,0,1));c.save();c.globalAlpha=alpha;c.textAlign='center';c.fillStyle='#eee1de';c.shadowColor='#000';c.shadowBlur=15;c.font='12px Georgia';c.letterSpacing='5px';c.fillText('TROUPE MASTER',640,625);c.font='44px Georgia';c.letterSpacing='9px';c.fillText('GRIMM',640,678);c.restore();}
 }
@@ -732,7 +738,7 @@ function title(){clearKeys();hide('result');hide('pause');hide('pause-button');s
 function pause(){if(['playing','intro'].includes(game.mode)){game.pause();clearKeys();show('pause');$('resume').focus();}}
 function resume(){game.resume();hide('pause');clearKeys();canvas.focus();}
 function result(won){hide('pause-button');show('result');$('result-eyebrow').textContent=won?'THE FIGHT IS COMPLETE':'THE FLAME STILL BURNS';$('result-title').textContent=won?'A splendid battle.':'The battle goes on.';$('result-copy').textContent=won?'The final bow is yours. Until the lantern calls again.':'Even a fallen vessel may take the stage again.';const secs=Math.floor(game.elapsed);$('results').replaceChildren();for(const [value,label]of [[`${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`,'ON STAGE'],[game.stats.hits,'NAIL HITS'],[game.stats.heals,'MASKS HEALED']]){const el=document.createElement('div'),strong=document.createElement('strong');strong.textContent=value;el.append(strong,document.createTextNode(label));$('results').append(el);}$('restart').focus();}
-$('new-window').onclick=()=>{const pop=window.open('','_blank','popup,width=1280,height=850');if(!pop){$('tip').textContent='Allow pop-ups, then click OPEN GAME again.';return;}pop.document.open();pop.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inferno King Grimm</title></head><body><p>Loading Inferno King Grimmâ€¦</p><script src="'+scriptURL+'"><'+'/script></body></html>');pop.document.close();};
+$('new-window').onclick=()=>{const pop=window.open('','_blank','popup,width=1280,height=850');if(!pop){$('tip').textContent='Allow pop-ups, then click OPEN GAME again.';return;}pop.document.open();pop.infernoAssetData=window.infernoAssetData;pop.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inferno King Grimm</title></head><body><p>Loading Inferno King Grimm\u2026</p><script src="'+scriptURL+'"><'+'/script></body></html>');pop.document.close();};
 $('start').onclick=start;$('restart').onclick=start;$('resume').onclick=resume;$('quit').onclick=title;$('result-quit').onclick=title;$('pause-button').onclick=pause;
 $('sound').hidden=true;$('sound').onclick=async()=>{try{const on=await sound.toggle();$('sound').setAttribute('aria-pressed',String(on));$('sound').querySelector('span').textContent=on?'ON':'OFF';}catch{$('sound').querySelector('span').textContent='UNAVAILABLE';}};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('stage').requestFullscreen();}catch{$('tip').textContent='Fullscreen is unavailable in this browser. The game still works in this window.';}};
@@ -741,8 +747,8 @@ window.addEventListener('keyup',e=>{if(keys.has(e.code)){e.preventDefault();held
 window.addEventListener('blur',()=>{clearKeys();pause();});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearKeys();pause();}});
 window.addEventListener('resize',()=>renderer?.resize());document.addEventListener('fullscreenchange',()=>setTimeout(()=>renderer?.resize(),50));
 try{const assets=await loadAssets(embeddedAssets);renderer=new Renderer(canvas,assets);hide('loading');show('title');}catch(e){$('loading').innerHTML='<p>The lanterns could not be lit.</p><p>Some game assets could not load. Please reload and try again.</p>';console.error(e);throw e;}
-let fpsFrames=0,fpsElapsed=0,fps=0;const keyNodes=new Map();for(const [code,label]of [['ArrowLeft','â†'],['ArrowRight','â†’'],['ArrowUp','â†‘'],['ArrowDown','â†“'],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyA','A'],['Escape','Esc'],['Enter','Enter']]){const el=document.createElement('kbd');el.textContent=label;$('key-viewer').append(el);keyNodes.set(code,el);}
-function frame(now){const realDt=Math.max(.001,(now-previous)/1000);fpsFrames++;fpsElapsed+=realDt;if(fpsElapsed>=.25){fps=Math.round(fpsFrames/fpsElapsed);fpsFrames=0;fpsElapsed=0;}const active=game.superAnthony&&game.mode!=='title';$('debug-stats').classList.toggle('hidden',!active);$('key-viewer').classList.toggle('hidden',!active);if(active){$('debug-stats').textContent=`${game.elapsed.toFixed(2)} s Â· ${fps} FPS`;for(const [key,el]of keyNodes)el.classList.toggle('pressed',held.has(key));}const dt=Math.min((now-previous)/1000,.05);previous=now;accumulator+=dt;while(accumulator>=1/120){game.update(1/120,{held,pressed,released});pressed.clear();released.clear();accumulator-=1/120;}for(const e of game.events){sound.event(e.type);if(e.type==='hit'){renderer.shake=.8;renderer.flash=.3;}if(e.type==='inferno-blast'){renderer.shake=9;renderer.flash=.8;}if(e.type==='hurt'){renderer.shake=Math.max(renderer.shake,2);renderer.flash=Math.max(renderer.flash,.6);}if(e.type==='dead')result(false);if(e.type==='won')result(true);}game.events=[];renderer.draw(game,dt,accumulator/(1/120));sound.update(game.mode!=='paused');requestAnimationFrame(frame);}
+let fpsFrames=0,fpsElapsed=0,fps=0;const keyNodes=new Map();for(const [code,label]of [['ArrowLeft','\u2190'],['ArrowRight','\u2192'],['ArrowUp','\u2191'],['ArrowDown','\u2193'],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyA','A'],['Escape','Esc'],['Enter','Enter']]){const el=document.createElement('kbd');el.textContent=label;$('key-viewer').append(el);keyNodes.set(code,el);}
+function frame(now){const realDt=Math.max(.001,(now-previous)/1000);fpsFrames++;fpsElapsed+=realDt;if(fpsElapsed>=.25){fps=Math.round(fpsFrames/fpsElapsed);fpsFrames=0;fpsElapsed=0;}const active=game.superAnthony&&game.mode!=='title';$('debug-stats').classList.toggle('hidden',!active);$('key-viewer').classList.toggle('hidden',!active);if(active){$('debug-stats').textContent=`${game.elapsed.toFixed(2)} s \u00b7 ${fps} FPS`;for(const [key,el]of keyNodes)el.classList.toggle('pressed',held.has(key));}const dt=Math.min((now-previous)/1000,.05);previous=now;accumulator+=dt;while(accumulator>=1/120){game.update(1/120,{held,pressed,released});pressed.clear();released.clear();accumulator-=1/120;}for(const e of game.events){sound.event(e.type);if(e.type==='hit'){renderer.shake=.8;renderer.flash=.3;}if(e.type==='inferno-blast'){renderer.shake=9;renderer.flash=.8;}if(e.type==='hurt'){renderer.shake=Math.max(renderer.shake,2);renderer.flash=Math.max(renderer.flash,.6);}if(e.type==='dead')result(false);if(e.type==='won')result(true);}game.events=[];renderer.draw(game,dt,accumulator/(1/120));sound.update(game.mode!=='paused');requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 Object.defineProperty(window,'grimmStatus',{get:()=>({mode:game.mode,hp:game.player.hp,soul:game.player.soul,player:{x:game.player.x,y:game.player.y,state:game.player.state},boss:{hp:game.boss.hp,attack:game.boss.attack,stage:game.boss.stage},assets:337,stats:{...game.stats}})});
 // Module export is consumed only by the separate local UI verification page.
