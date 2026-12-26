@@ -260,3 +260,4 @@ Nothing below is passed until evidence is linked. “Measured” entries require
 | Date | Increment | Verification | Result |
 |---|---|---|---|
 | 2026-12-26 | Baseline recorded; 12-design roster and evidence-gated checklist created | Repository and blob SHA inspection | Planning only; 0/12 verified |
+| 2026-12-26 | Added a 13-entry selector (legacy + 12 planned); locked unimplemented fights; preserved legacy start path | [Cloud selector smoke evidence](evidence/2026-12-26-selector-smoke.md) | Desktop browser selector/legacy smoke passed; Khan Academy and touch pending; 0/12 verified |
