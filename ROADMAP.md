@@ -1,0 +1,262 @@
+# Boss Roster Development Roadmap
+
+This branch expands the original Inferno King Grimm fight with 12 new, original encounters. The shipped fight remains available as **Legacy: Inferno King Grimm** and is not counted toward the 12.
+
+## Immutable player baseline
+
+Every arena must instantiate the existing `Encounter` player implementation and use the existing player assets without modification or per-boss overrides.
+
+| Baseline item | Source on `main` | Git blob SHA |
+|---|---|---|
+| Shared combat/player model | `simulation.js` | `8e911cb916e6da0bdc63dc101ade16bc9bd3fce5` |
+| Khan Academy bundled combat/player model | `inferno-ka.js` | `4de81d90a456cba114845a9c12db086cfadf3fc0` |
+| Knight sprite sheet | `knight.png` | `b8935271b3b19a9af65bc50cfceb07997b705bd3` |
+| Wings sprite sheet | `wings.png` | `e6ee3b99b66e69210a925fc2614ffb586d82e174` |
+| Shade dash sprite sheet | `shade-dash.png` | `b3f5ebf52c296f51b8dde4fd61b38aabacb54d4a` |
+| Shade Soul sprite sheet | `shade-soul.png` | `0ee0ca85b5de072a4ef9fe0eb08f2ef7a2e691b7` |
+| Abyss Shriek sprite sheet | `abyss-shriek.png` | `b6bb9d136b9e2e58dc0798486f473b8202f7db87` |
+| Descending Dark sprite sheet | `descending-dark.png` | `d53467af716cea1a9cae44352f138a9f5a8e3712` |
+
+Before an encounter can pass, CI/test evidence must show these hashes still match and the same timestamped legal input trace produces the same player positions, states, damage, cooldowns, attacks, spells, healing, and animation states in the legacy arena and the new arena when boss/hazard contact is disabled for the regression fixture.
+
+## Twelve-design comparison
+
+| # | Encounter | Silhouette and palette | Unique arena | Movement | Attacks and original attack art | Phase change | Intended counterplay |
+|---:|---|---|---|---|---|---|---|
+| 1 | **The Pendulum Stag** | Wide six-legged brass cervid with a swinging chest weight; brass, teal patina, white sparks | Tilted observatory clockface with rotating shadow wedges | Bounds in measured arcs; anchors antlers to pivot | Pendulum sweep, gear-moon volleys, stamped time lanes; separate multi-frame pendulum/gears sheets | Clockface cracks and reverses rotation; bounds become syncopated | Read the weight's wind-up, cross under high arcs, dash through the single reversing lane |
+| 2 | **Vellum Leviathan** | Long folded-paper serpent with calligraphy fins; ivory, ink black, vermilion seals | Flooded archive with floating folio platforms and ink tide | Swims through floor and walls, folding into angular turns | Ink brush cuts, seal mines, page-fan gusts; bespoke brush/seal/page sheets | Unfurls into a broad kite form and raises the ink tide | Follow drying brush gaps; pogo seals to clear the rising tide |
+| 3 | **The Tidal Bellmaker** | Squat four-armed bronze diver carrying hollow bells; oxidized cyan and coral | Submerged belfry represented by parallax caustics and hanging bells | Heavy hops plus tether swings between bells | Concentric pressure rings, falling clappers, undertow ribbons; unique ring/clapper/current sheets | Breaks the central bell, releasing alternating low/high water pulses | Jump low rings, stand under high rings, use undertow direction to reach safe bell shadows |
+| 4 | **Rootbound Cartographer** | Tall wooden tripod creature drawing with a luminous root-compass; moss, amber, charcoal | Living map whose pathways grow across a dark forest floor | Plants one leg, rotates around it, then relocates along drawn paths | Root routes, compass arcs, collapsing map tiles; distinct roots/compass/tile sheets | The completed map folds into walls and the compass becomes a chasing hazard | Watch route ink before roots erupt; cut glowing map knots to reopen escape routes |
+| 5 | **Prism Regent** | Floating asymmetric crystal crown around an empty core; spectral cyan/magenta/gold | Black mirror chamber with refracted background bands | Teleports only along visible beams, then drifts while shattered | Splitting ray, color prisms, shard rain with refracted trajectories; unique ray/prism/shard sheets | Shatters into three orbiting crown fragments with intersecting but timed beams | Stand in unlit color bands, break one prism to rotate the safe wedge, dash the beam crossing |
+| 6 | **Ashen Marionettist** | Long-limbed charcoal puppet suspended from a giant hand-shaped rig; gray, ember orange, bone white | Burned opera fly-tower with descending scenery flats | Limbs pulled independently; body swings and drops when strings slacken | String grids, hooked hands, burning scenery drops; separate strings/hooks/flats sheets | Strings burn away one by one; puppet becomes faster but loses attack reach | Track highlighted pulleys, cut taut attack strings, punish uncontrolled landings |
+| 7 | **Stormglass Koi** | Huge airborne fish with transparent fins and a thundercloud visible inside; cobalt, silver, violet | Rooftop rain garden with reflective pools and lightning rods | Swims through air in figure-eights and dives into pools | Charged raindrops, fin crescents, rod-to-rod lightning; unique rain/fin/lightning sheets | Glass body fractures, leaking a mobile cloud that electrifies pools | Use rod flashes to predict routes, remain on dry strips, dash under the dive and punish the tail |
+| 8 | **The Inkless Archivist** | Wheel-bodied librarian automaton with six empty frames; sepia, mint flame, red wax | Infinite shelving tunnel with sliding ladders and blank portrait portals | Rolls, braces, and swaps position through frames | Erasure cones, indexing cards, shelf avalanches; distinct eraser/card/shelf sheets | Fills frames with recorded echoes of the player's recent movement | Break line of sight behind ladders; deliberately record a safe, simple echo before phase two |
+| 9 | **Lunar Foundry** | Walking crescent furnace on three piston legs; moon-silver, furnace red, blue slag | Low-gravity forge over a crater with moving conveyor anvils | Slow piston steps, recoil hops after forging projectiles | Molten crescents, anvil launches, cooling-slag platforms; unique molten/anvil/slag sheets | Furnace door opens; gravity pulses alternate while the core is exposed | Use cooled slag as temporary cover, move with gravity tell, strike during venting recovery |
+| 10 | **Sable Astrolabe** | Interlocking black rings surrounding a bright eye-star; indigo, sand gold, white | Desert planetarium with dune silhouettes and a star grid | Rings orbit independently while the core follows fixed constellations | Orbiting ring gates, falling star needles, sweeping constellation lines; unique rings/stars/line sheets | Arena star map rotates 90° and ring gates reverse depth order | Align with announced constellation gaps, hop needles, shade-dash the one unavoidable-looking crossing |
+| 11 | **Bloom Engine** | Low quadruped greenhouse machine crowned with oversized mechanical flowers; jade, rose, cream | Overgrown glasshouse with condensation and opening roof panels | Scuttles, burrows in soil beds, blooms stationary to attack | Seed ricochets, vine helixes, sunlight columns; separate seed/vine/sun sheets | Night shutters close; flowers become bioluminescent and seed paths invert | Read petal color for bounce count, cut vine tips, move between narrowing light columns |
+| 12 | **The Hollow Meteorologist** | Cloaked tripod weather instrument with vane arms and a storm orb head; slate, chartreuse, ice blue | Torn weather station above layered moving cloud decks | Plants against wind, glides with gusts, vanishes inside cloud banks | Wind-front walls, hail tessellations, pressure-eye vortices; unique wind/hail/vortex sheets | Instrument breaks and the storm orb controls opposing winds on upper/lower arena halves | Follow pennant tells, use gusts for long jumps, circle vortices and punish the calm eye |
+
+## Global acceptance rules
+
+- [ ] Legacy fight remains selectable and functionally unchanged.
+- [ ] Selector works with mouse, keyboard, touch, browser entry point, and Khan Academy bundle.
+- [ ] No new boss uses copyrighted character or attack art; all new sheets are original.
+- [ ] Each boss and each animated attack uses its own multi-frame sprite sheet in game.
+- [ ] Side-by-side contact sheet shows no recolor/reskin, repeated attack asset, silhouette collision, or background reuse.
+- [ ] Shared player code and supplied player asset hashes match the baseline table.
+- [ ] Identical-input regression passes in all 12 arenas.
+- [ ] Final full-roster browser regression passes without console errors.
+
+## Per-boss verification checklist
+
+Nothing below is passed until evidence is linked. “Measured” entries require machine-readable logs; difficulty comments are explicitly subjective.
+
+### 1. The Pendulum Stag
+
+- [ ] Original boss and attack sprite sheets committed, frame-by-frame visually inspected, and used in game
+- [ ] Unique arena background and effects inspected for alignment, clipping, contrast, and hitbox readability
+- [ ] Selector, intro, all phases, every attack tell/active/recovery, pause, death, retry, victory, and return-to-selector tested in the served game
+- [ ] Programmatic collision/damage/death/retry/victory and deterministic-seed tests pass
+- [ ] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
+- [ ] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
+- [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
+- [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
+- [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
+- [ ] Player asset hashes and identical-input baseline regression pass
+- [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
+- [ ] Evidence: _not yet available_
+- [ ] Measured result: _unverified_
+- [ ] Subjective difficulty judgment: _unrated_
+
+### 2. Vellum Leviathan
+
+- [ ] Original boss and attack sprite sheets committed, frame-by-frame visually inspected, and used in game
+- [ ] Unique arena background and effects inspected for alignment, clipping, contrast, and hitbox readability
+- [ ] Selector, intro, all phases, every attack tell/active/recovery, pause, death, retry, victory, and return-to-selector tested in the served game
+- [ ] Programmatic collision/damage/death/retry/victory and deterministic-seed tests pass
+- [ ] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
+- [ ] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
+- [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
+- [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
+- [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
+- [ ] Player asset hashes and identical-input baseline regression pass
+- [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
+- [ ] Evidence: _not yet available_
+- [ ] Measured result: _unverified_
+- [ ] Subjective difficulty judgment: _unrated_
+
+### 3. The Tidal Bellmaker
+
+- [ ] Original boss and attack sprite sheets committed, frame-by-frame visually inspected, and used in game
+- [ ] Unique arena background and effects inspected for alignment, clipping, contrast, and hitbox readability
+- [ ] Selector, intro, all phases, every attack tell/active/recovery, pause, death, retry, victory, and return-to-selector tested in the served game
+- [ ] Programmatic collision/damage/death/retry/victory and deterministic-seed tests pass
+- [ ] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
+- [ ] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
+- [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
+- [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
+- [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
+- [ ] Player asset hashes and identical-input baseline regression pass
+- [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
+- [ ] Evidence: _not yet available_
+- [ ] Measured result: _unverified_
+- [ ] Subjective difficulty judgment: _unrated_
+
+### 4. Rootbound Cartographer
+
+- [ ] Original boss and attack sprite sheets committed, frame-by-frame visually inspected, and used in game
+- [ ] Unique arena background and effects inspected for alignment, clipping, contrast, and hitbox readability
+- [ ] Selector, intro, all phases, every attack tell/active/recovery, pause, death, retry, victory, and return-to-selector tested in the served game
+- [ ] Programmatic collision/damage/death/retry/victory and deterministic-seed tests pass
+- [ ] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
+- [ ] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
+- [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
+- [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
+- [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
+- [ ] Player asset hashes and identical-input baseline regression pass
+- [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
+- [ ] Evidence: _not yet available_
+- [ ] Measured result: _unverified_
+- [ ] Subjective difficulty judgment: _unrated_
+
+### 5. Prism Regent
+
+- [ ] Original boss and attack sprite sheets committed, frame-by-frame visually inspected, and used in game
+- [ ] Unique arena background and effects inspected for alignment, clipping, contrast, and hitbox readability
+- [ ] Selector, intro, all phases, every attack tell/active/recovery, pause, death, retry, victory, and return-to-selector tested in the served game
+- [ ] Programmatic collision/damage/death/retry/victory and deterministic-seed tests pass
+- [ ] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
+- [ ] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
+- [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
+- [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
+- [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
+- [ ] Player asset hashes and identical-input baseline regression pass
+- [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
+- [ ] Evidence: _not yet available_
+- [ ] Measured result: _unverified_
+- [ ] Subjective difficulty judgment: _unrated_
+
+### 6. Ashen Marionettist
+
+- [ ] Original boss and attack sprite sheets committed, frame-by-frame visually inspected, and used in game
+- [ ] Unique arena background and effects inspected for alignment, clipping, contrast, and hitbox readability
+- [ ] Selector, intro, all phases, every attack tell/active/recovery, pause, death, retry, victory, and return-to-selector tested in the served game
+- [ ] Programmatic collision/damage/death/retry/victory and deterministic-seed tests pass
+- [ ] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
+- [ ] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
+- [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
+- [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
+- [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
+- [ ] Player asset hashes and identical-input baseline regression pass
+- [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
+- [ ] Evidence: _not yet available_
+- [ ] Measured result: _unverified_
+- [ ] Subjective difficulty judgment: _unrated_
+
+### 7. Stormglass Koi
+
+- [ ] Original boss and attack sprite sheets committed, frame-by-frame visually inspected, and used in game
+- [ ] Unique arena background and effects inspected for alignment, clipping, contrast, and hitbox readability
+- [ ] Selector, intro, all phases, every attack tell/active/recovery, pause, death, retry, victory, and return-to-selector tested in the served game
+- [ ] Programmatic collision/damage/death/retry/victory and deterministic-seed tests pass
+- [ ] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
+- [ ] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
+- [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
+- [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
+- [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
+- [ ] Player asset hashes and identical-input baseline regression pass
+- [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
+- [ ] Evidence: _not yet available_
+- [ ] Measured result: _unverified_
+- [ ] Subjective difficulty judgment: _unrated_
+
+### 8. The Inkless Archivist
+
+- [ ] Original boss and attack sprite sheets committed, frame-by-frame visually inspected, and used in game
+- [ ] Unique arena background and effects inspected for alignment, clipping, contrast, and hitbox readability
+- [ ] Selector, intro, all phases, every attack tell/active/recovery, pause, death, retry, victory, and return-to-selector tested in the served game
+- [ ] Programmatic collision/damage/death/retry/victory and deterministic-seed tests pass
+- [ ] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
+- [ ] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
+- [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
+- [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
+- [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
+- [ ] Player asset hashes and identical-input baseline regression pass
+- [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
+- [ ] Evidence: _not yet available_
+- [ ] Measured result: _unverified_
+- [ ] Subjective difficulty judgment: _unrated_
+
+### 9. Lunar Foundry
+
+- [ ] Original boss and attack sprite sheets committed, frame-by-frame visually inspected, and used in game
+- [ ] Unique arena background and effects inspected for alignment, clipping, contrast, and hitbox readability
+- [ ] Selector, intro, all phases, every attack tell/active/recovery, pause, death, retry, victory, and return-to-selector tested in the served game
+- [ ] Programmatic collision/damage/death/retry/victory and deterministic-seed tests pass
+- [ ] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
+- [ ] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
+- [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
+- [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
+- [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
+- [ ] Player asset hashes and identical-input baseline regression pass
+- [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
+- [ ] Evidence: _not yet available_
+- [ ] Measured result: _unverified_
+- [ ] Subjective difficulty judgment: _unrated_
+
+### 10. Sable Astrolabe
+
+- [ ] Original boss and attack sprite sheets committed, frame-by-frame visually inspected, and used in game
+- [ ] Unique arena background and effects inspected for alignment, clipping, contrast, and hitbox readability
+- [ ] Selector, intro, all phases, every attack tell/active/recovery, pause, death, retry, victory, and return-to-selector tested in the served game
+- [ ] Programmatic collision/damage/death/retry/victory and deterministic-seed tests pass
+- [ ] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
+- [ ] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
+- [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
+- [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
+- [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
+- [ ] Player asset hashes and identical-input baseline regression pass
+- [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
+- [ ] Evidence: _not yet available_
+- [ ] Measured result: _unverified_
+- [ ] Subjective difficulty judgment: _unrated_
+
+### 11. Bloom Engine
+
+- [ ] Original boss and attack sprite sheets committed, frame-by-frame visually inspected, and used in game
+- [ ] Unique arena background and effects inspected for alignment, clipping, contrast, and hitbox readability
+- [ ] Selector, intro, all phases, every attack tell/active/recovery, pause, death, retry, victory, and return-to-selector tested in the served game
+- [ ] Programmatic collision/damage/death/retry/victory and deterministic-seed tests pass
+- [ ] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
+- [ ] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
+- [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
+- [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
+- [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
+- [ ] Player asset hashes and identical-input baseline regression pass
+- [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
+- [ ] Evidence: _not yet available_
+- [ ] Measured result: _unverified_
+- [ ] Subjective difficulty judgment: _unrated_
+
+### 12. The Hollow Meteorologist
+
+- [ ] Original boss and attack sprite sheets committed, frame-by-frame visually inspected, and used in game
+- [ ] Unique arena background and effects inspected for alignment, clipping, contrast, and hitbox readability
+- [ ] Selector, intro, all phases, every attack tell/active/recovery, pause, death, retry, victory, and return-to-selector tested in the served game
+- [ ] Programmatic collision/damage/death/retry/victory and deterministic-seed tests pass
+- [ ] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
+- [ ] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
+- [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
+- [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
+- [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
+- [ ] Player asset hashes and identical-input baseline regression pass
+- [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
+- [ ] Evidence: _not yet available_
+- [ ] Measured result: _unverified_
+- [ ] Subjective difficulty judgment: _unrated_
+
+## Progress log
+
+| Date | Increment | Verification | Result |
+|---|---|---|---|
+| 2026-12-26 | Baseline recorded; 12-design roster and evidence-gated checklist created | Repository and blob SHA inspection | Planning only; 0/12 verified |
