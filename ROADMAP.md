@@ -64,9 +64,9 @@ Nothing below is passed until evidence is linked. “Measured” entries require
 - [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
 - [ ] Player asset hashes and identical-input baseline regression pass
 - [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
-- [ ] Evidence: _not yet available_
-- [ ] Measured result: _unverified_
-- [ ] Subjective difficulty judgment: _unrated_
+- [ ] Evidence: [implementation pass 1](evidence/2026-12-26-pendulum-stag-pass-1.md)
+- [ ] Measured result: partial selector/first-attack/legacy smoke only; acceptance incomplete
+- [ ] Subjective difficulty judgment: unrated until complete legal-input replays
 
 ### 2. Vellum Leviathan
 
@@ -261,3 +261,4 @@ Nothing below is passed until evidence is linked. “Measured” entries require
 |---|---|---|---|
 | 2026-12-26 | Baseline recorded; 12-design roster and evidence-gated checklist created | Repository and blob SHA inspection | Planning only; 0/12 verified |
 | 2026-12-26 | Added a 13-entry selector (legacy + 12 planned); locked unimplemented fights; preserved legacy start path | [Cloud selector smoke evidence](evidence/2026-12-26-selector-smoke.md) | Desktop browser selector/legacy smoke passed; Khan Academy and touch pending; 0/12 verified |
+| 2026-12-26 | Implemented Pendulum Stag pass 1 with original sheets, arena, four patterns, phase change, selector wiring, and measured state output | [Pass-one evidence and failures](evidence/2026-12-26-pendulum-stag-pass-1.md) | First attack and legacy regression smoke passed; full verification incomplete; 0/12 verified |
