@@ -28,6 +28,10 @@ Pendulum Stag subclasses the unchanged shared `Encounter`. Its class does not re
 
 Both scripts passed their applicable cloud checks. The hash gate was also independently checked against the connected branch's repository blob metadata because this run's pruned scratch checkout does not contain the large supplied PNG files.
 
+## Post-commit browser smoke
+
+Commit [7a8f30d](https://github.com/tdavidsm/inferno-grimm/commit/7a8f30d3293e9552e81e54b3d49a672c10ca5f88) was served from RawGitHack in cloud Chrome. The saved imperfect legal-input replay selected Pendulum Stag and reached the exact-frame pause at tick 102 (`pendulum / tell`) with five masks, zero damage, and 1,200 boss HP. Visual inspection confirmed the unchanged Knight sprite, generated Stag, full generated compass weight, tether, dotted trajectory, observatory, floor, and health UI rendered without clipping. No game-page errors were logged; the only errors came from the cloud-browser extension's metadata URL.
+
 ## Scope
 
 This evidence passes Pendulum Stag's player-hash and identical-input requirement. It does not pass the encounter as a whole. Browser-host, complete attack-stage capture, collision, timing, touch, Khan Academy, and final roster checks remain open, so the verified roster count stays **0/12**.
