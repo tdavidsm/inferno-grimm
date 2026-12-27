@@ -75,6 +75,23 @@ Measured wall time was approximately 69.7 seconds for the active tick and 96.9 s
 
 Together with the retained tick-948 tell, this completes visual review of the phase-one clock-lane tell/active/recovery set only. It does not complete the all-attacks, all-phases capture requirement.
 
+
+## Phase-two clock-lane legal coverage route and visual review
+
+Commit [00fbe68](https://github.com/tdavidsm/inferno-grimm/commit/00fbe682ecff9da31c1cbe49164c279722f92790) adds a deterministic `coverage` replay to the existing browser harness. It starts from the saved seed-3471 hitless route, stops attacking after tick 900 so the Stag remains at 600 HP, and then uses only ordinary left/right movement plus legal Shade Dash inputs. There are no stat changes, invulnerability flags, altered damage values, time-scale changes, state injection, or direct simulation calls.
+
+Programmatic replay result: `mode=dead`, `ticks=3368`, `player HP=0`, `boss HP=600`, `damage=6`. Recorded damage events are tick 1827 (`gear-moons`, HP 3), tick 2536 (`time-lanes`, HP 1), and tick 3094 (`clock-bound`, HP 0). The route reproducibly reaches `2/time-lanes/recovery`. This is deliberately a **coverage route**, not a victory, hitless, fairness, or normal-speed claim.
+
+The same route and seed were served from RawGitHack in cloud Chrome and paused semantically at each phase-two lane boundary:
+
+- [Reviewed tell frame](stag/stag-phase2-time-lanes-tell-tick-2420.jpg): tick 2420, three masks, two damage taken, 600 boss HP. The generated clock-tower cue is fully visible beside the braced Stag, separated from the Knight and floor, with readable brass/teal contrast and no active floor collision implied. The phase-two observatory, boss silhouette, unchanged Knight, UI, and arena bounds are unclipped.
+- [Reviewed active frame](stag/stag-phase2-time-lanes-active-tick-2548.jpg): tick 2548, one mask, four damage taken, 600 boss HP. The generated tower strike is floor-anchored and its luminous base visibly encloses the documented lane hit region. The impact, Stag and Knight remain distinguishable; the sprite is not clipped and the Knight's supplied appearance remains consistent with earlier captures.
+- [Reviewed recovery frame](stag/stag-phase2-time-lanes-recovery-tick-2842.jpg): tick 2842, one mask, four damage taken, 600 boss HP. The generated shattered-tower aftermath is visibly faded and spatially separated from the player. Its active luminous base is absent, so the frame no longer suggests a live hitbox; the Stag has returned to a readable neutral silhouette.
+
+Measured wall times were approximately 233.5 seconds to tick 2420, 221.0 seconds to tick 2548, and 255.2 seconds to tick 2842. Those rates are browser-host throttling, so these captures do **not** establish normal-speed timing. The active route takes damage during the lane sequence, so it also does not demonstrate a hitless dodge or fair nearby timing variants. Subjectively, the three retained frames communicate tell, danger and recovery clearly; difficulty remains unrated.
+
+This completes retained visual review of phase-two `time-lanes` tell/active/recovery only. Remaining Pendulum Stag work includes other phase-two attack visual boundaries, legal normal-speed victory evidence, hitless replay validation in the actual browser, nearby timing/seed fairness trials, and the full encounter acceptance matrix.
+
 ## Status
 
 This is capture infrastructure, not encounter acceptance. No visual checklist item is newly passed until each resulting frame is retained and visually reviewed. Pendulum Stag and the roster remain **0/12 verified**.
