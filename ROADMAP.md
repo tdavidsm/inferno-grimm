@@ -259,9 +259,12 @@ Nothing below is passed until evidence is linked. “Measured” entries require
 
 ## Progress log
 
+| 2026-12-26 | Kept the image-generated pendulum warning inside the active camera and exposed the generated phase dial's exact damage band. Re-ran deterministic checks and cloud-browser visual inspection. | [Cue readability retest](evidence/2026-12-26-stag-cue-fix.md) | Simulation unchanged; phase band and active bob readable; unobscured tell, normal-speed playback, and full acceptance remain open; 0/12 verified |
+
 | Date | Increment | Verification | Result |
 |---|---|---|---|
 | 2026-12-26 | Baseline recorded; 12-design roster and evidence-gated checklist created | Repository and blob SHA inspection | Planning only; 0/12 verified |
 | 2026-12-26 | Added a 13-entry selector (legacy + 12 planned); locked unimplemented fights; preserved legacy start path | [Cloud selector smoke evidence](evidence/2026-12-26-selector-smoke.md) | Desktop browser selector/legacy smoke passed; Khan Academy and touch pending; 0/12 verified |
 | 2026-12-26 | Implemented Pendulum Stag pass 1 with original sheets, arena, four patterns, phase change, selector wiring, and measured state output | [Pass-one evidence and failures](evidence/2026-12-26-pendulum-stag-pass-1.md) | First attack and legacy regression smoke passed; full verification incomplete; 0/12 verified |
 | 2026-12-26 | Replaced the initial Stag drawings with generated sheets and observatory. Added seeded replays and player regression tests. | [Review and logs](evidence/stag-audit.md) | 0/12 verified. Resolve warning visibility, ring readability, playback speed, remaining coverage and host checks. |
+
