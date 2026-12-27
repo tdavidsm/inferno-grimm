@@ -914,7 +914,7 @@ function drawPendulum(renderer,game){
    effect(1,(Math.floor(h.age*12)+h.spin)%4,h.x,h.y,76,76);
   }else if(h.kind==='lane'){
    const n=h.age<h.warn*.55?0:h.age<h.warn?1:h.age<h.warn+h.active?2:3;
-   c.globalAlpha=n===3?Math.max(0,h.life/.34):n===2?1:.82;
+   c.globalAlpha=n===3?Math.max(0,h.life/.34)*.42:n===2?1:.82;
    effect(2,n,h.x,floor,123,226);
   }else if(h.kind==='phase-ring'){
    // Size the generated dial to the simulated radius. The two fine outlines
