@@ -6,11 +6,19 @@
 const byId=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
 const captureTick=Number(query.get('captureTick'));
+const captureState=(query.get('captureState')||'').split('/');
+const captureOccurrence=Math.max(1,Number(query.get('captureOccurrence'))||1);
 const panel=document.createElement('section');
 panel.style='background:#101421;padding:8px;color:white;font:14px monospace;position:fixed;top:0;left:0;z-index:20';
 document.body.append(panel);
 const report=document.createElement('output');
-let cursor=0,run,startTime,captured=false;
+let cursor=0,run,startTime,captured=false,captureMatches=0,lastCaptureKey='';
+const matchesCapture=s=>captureState.length===3&&captureState.every((part,index)=>part==='*'||String([s.phase,s.attack,s.stage][index])===part);
+const pauseForCapture=()=>{
+ captured=true;document.body.classList.add('capture-frame');
+ byId('game').dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',bubbles:true,cancelable:true}));
+ byId('game').dispatchEvent(new KeyboardEvent('keyup',{code:'Escape',bubbles:true,cancelable:true}));
+};
 for(const name of ['hitless','imperfect','idle']){
  const button=document.createElement('button');
  button.style='background:#164c50;padding:7px;margin-right:9px';
@@ -19,7 +27,7 @@ for(const name of ['hitless','imperfect','idle']){
   if(!byId('loading').classList.contains('hidden')||byId('title').classList.contains('hidden'))return;
   if(query.get('stagSeed')!=='3471'){query.set('stagSeed','3471');location.search=query;return}
   const select=byId('boss-select');select.value='pendulum-stag';select.dispatchEvent(new Event('change'));
-  cursor=0;run=name;captured=false;document.body.classList.remove('capture-frame');startTime=performance.now();byId('start').click();
+  cursor=0;run=name;captured=false;captureMatches=0;lastCaptureKey='';document.body.classList.remove('capture-frame');startTime=performance.now();byId('start').click();
  };
  panel.append(button);
 }
@@ -32,14 +40,18 @@ window.addEventListener('encounter-tick',({detail:tick})=>{
   cursor++;
  }
  if(captureTick===tick&&!captured){
-  captured=true;document.body.classList.add('capture-frame');
-  byId('game').dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',bubbles:true,cancelable:true}));
-  byId('game').dispatchEvent(new KeyboardEvent('keyup',{code:'Escape',bubbles:true,cancelable:true}));
+  pauseForCapture();
  }
 });
 function showState(){
  const s=JSON.parse(byId('game').dataset.state||'{}');
- if(run)report.textContent=[run,s.mode,s.tick,s.attack,s.stage,'HP',s.hp,'damage',s.damage,'boss',s.bossHp,'wall seconds',((performance.now()-startTime)/1000).toFixed(2)].join(' ');
+ const captureKey=[s.phase,s.attack,s.stage].join('/');
+ if(run&&!captured&&matchesCapture(s)&&captureKey!==lastCaptureKey){
+  captureMatches++;lastCaptureKey=captureKey;
+  if(captureMatches===captureOccurrence)pauseForCapture();
+ }
+ if(!matchesCapture(s))lastCaptureKey='';
+ if(run)report.textContent=[run,s.mode,s.tick,s.attack,s.stage,'HP',s.hp,'damage',s.damage,'boss',s.bossHp,captureState.length===3?'target '+captureState.join('/'):'','wall seconds',((performance.now()-startTime)/1000).toFixed(2)].filter(Boolean).join(' ');
  if(['won','dead'].includes(s.mode))run=null;
  requestAnimationFrame(showState);
 }
