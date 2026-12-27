@@ -64,7 +64,7 @@ Nothing below is passed until evidence is linked. “Measured” entries require
 - [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
 - [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
 - [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
-- [ ] Player asset hashes and identical-input baseline regression pass
+- [x] Player asset hashes and identical-input baseline regression pass — [hash gate and trace evidence](evidence/2026-12-27-player-baseline-gate.md)
 - [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
 - [Latest exact-frame review and expanded player regression](evidence/2026-12-27-stag-capture-and-player-regression.md) · [Generated-art review, inputs, measurements and known issues](evidence/stag-audit.md) · [Frames](evidence/stag/) · [Test log](evidence/stag-tests.json) · [implementation pass 1](evidence/2026-12-26-pendulum-stag-pass-1.md)
 - [ ] Measured result: both routes won in Chrome, idle died and retry reset health. Wall timing and full visual coverage remain open
@@ -267,5 +267,6 @@ Nothing below is passed until evidence is linked. “Measured” entries require
 | 2026-12-26 | Replaced the initial Stag drawings with generated sheets and observatory. Added seeded replays and player regression tests. | [Review and logs](evidence/stag-audit.md) | 0/12 verified. Resolve warning visibility, ring readability, playback speed, remaining coverage and host checks. |
 | 2026-12-26 | Kept the image-generated pendulum warning inside the active camera and exposed the generated phase dial's exact damage band. Re-ran deterministic checks and cloud-browser visual inspection. | [Cue readability retest](evidence/2026-12-26-stag-cue-fix.md) | Simulation unchanged; phase band and active bob readable; unobscured tell, normal-speed playback, and full acceptance remain open; 0/12 verified |
 | 2026-12-27 | Added deterministic exact-frame capture and expanded identical-input player regression to spells and healing; retained and reviewed the generated pendulum tell and first phase-active boundary frame in cloud Chrome. | [Exact-frame and player-regression evidence](evidence/2026-12-27-stag-capture-and-player-regression.md) | Movement and ability traces match legacy; required host, full visual matrix, normal-speed, and full baseline checks remain open; 0/12 verified |
+| 2026-12-27 | Added an executable immutable-player hash gate and independently checked the shared simulation plus all six supplied Knight/ability sheets against `main`; combined it with the existing identical-input traces. | [Player baseline gate](evidence/2026-12-27-player-baseline-gate.md) | Pendulum Stag's player baseline requirement passes; encounter verification remains incomplete; 0/12 verified |
 
 
