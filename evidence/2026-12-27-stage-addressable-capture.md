@@ -21,6 +21,8 @@ This changes no game source, simulation, player state, boss state, input timing 
 
 The first hosted semantic smoke exposed a null-query defect: JavaScript converted a missing `captureTick` to zero and paused at the first update. The missing value is now explicitly `NaN`, leaving tick capture disabled unless the parameter is present. The failed run was not retained as evidence and did not change any checklist status.
 
+The corrected hosted run paused the legal hitless replay at `1/gear-moons/tell` on tick 514. Visual review found that the generated Stag and arena were clean, but the tell showed no gear-specific attack art and could be confused with the pendulum crouch. That frame is a recorded failure, not a pass. The renderer now previews an animated frame from the generated gear row beside the antlers during the existing tell window. It is visual-only and does not create a hazard or change timing, collision, damage, or player state. A committed browser retest is required before accepting the cue.
+
 ## Status
 
 This is capture infrastructure, not encounter acceptance. No visual checklist item is newly passed until each resulting frame is retained and visually reviewed. Pendulum Stag and the roster remain **0/12 verified**.

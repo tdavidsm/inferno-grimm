@@ -882,6 +882,13 @@ function drawPendulum(renderer,game){
   c.save();c.translate(b.x,b.y);if(b.facing>0)c.scale(-1,1);
   c.drawImage(stagArt.boss,sx,sy,sw,sh,-sw*.46,-feet*.92,sw*.92,sh*.92);
   c.restore();
+  if(b.attack==='gear-moons'&&b.stage==='tell'){
+   // Preview the generated gear sheet before projectiles become dangerous so
+   // this wind-up cannot be mistaken for the pendulum crouch.
+   c.save();c.globalAlpha=.48+.24*Math.sin(b.age*18);
+   effect(1,Math.floor(b.age*12)%4,b.x+b.facing*112,b.y-132,72,72);
+   c.restore();
+  }
   if(leap&&b.age>=1.55&&b.age<2.03)effect(3,Math.floor((b.age-1.55)/.12),b.x,floor,225,100);
  }
  for(const h of game.stagHazards){
@@ -933,4 +940,5 @@ Object.defineProperty(window,'grimmStatus',{get:()=>({mode:game.mode,hp:game.pla
 
 })().catch(console.error);
 })();
+
 
