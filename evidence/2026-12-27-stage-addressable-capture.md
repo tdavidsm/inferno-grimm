@@ -49,6 +49,18 @@ Measured wall time was approximately 120.2 seconds for 898 simulation ticks in t
 
 Together with the retained tick-514 tell and tick-582 active frames, this completes visual review of the phase-one gear attack's tell/active/recovery set only. It does not complete the all-attacks, all-phases capture requirement.
 
+## Phase-one clock-lane tell failure and retest
+
+The seed-3471 hitless replay cannot reach phase-one `time-lanes`: its legal attacks reduce the Stag to the phase-change threshold immediately after the gear volley. The first hosted attempt therefore entered `phase-tell` at tick 1039 instead of the requested state and was not retained as evidence. The legal no-input replay leaves boss HP unchanged and reproducibly reaches phase-one lanes, so it was used for this visual boundary without changing game state, timing, health, or statistics.
+
+The no-input replay first paused at `1/time-lanes/tell` on tick 946 with three masks, two damage taken, and 1200 boss HP. Visual review failed that frame because no lane-specific attack art was visible at the start of the tell; the crouched Stag alone was ambiguous with other wind-ups. A first visual-only preview using the generated lane sheet was also rejected because it read as an undersized teal glint rather than a clock tower. Neither failed frame is marked as passed.
+
+Commit [f90e6e2](https://github.com/tdavidsm/inferno-grimm/commit/f90e6e21501b5d4897e5a8cb013ec48f4bb91f79) enlarges the more legible generated tower-warning frame beside the braced Stag during the existing tell. It does not change hazard creation, collision, damage, player state, input, or timing. `node --check inferno-ka.js` and the deterministic `tests/stag.cjs` suite still pass; the generated JSON differs from the committed log only by its pre-existing trailing blank line.
+
+[Reviewed final lane-tell frame](stag/stag-time-lanes-tell-final-tick-948.jpg): the legal no-input replay paused at tick 948 with three masks, two damage taken, and 1200 boss HP. The generated clock tower is immediately recognizable, fully inside the camera, distinct from both silhouettes, and visibly non-colliding because it floats near the boss before the separately scheduled floor warnings spawn. Its brass/teal edges contrast against the dark observatory without covering the Knight, Stag, health UI, or floor. No game-page errors were logged; only cloud-extension metadata messages appeared.
+
+Measured wall time was approximately 115.3 seconds for 948 simulation ticks, so this remains a throttled hosted capture and does **not** pass normal-speed verification. Subjectively, the final frame communicates the upcoming attack family, but the active lane sequence, recovery, and dodge-window fairness remain unreviewed.
+
 ## Status
 
 This is capture infrastructure, not encounter acceptance. No visual checklist item is newly passed until each resulting frame is retained and visually reviewed. Pendulum Stag and the roster remain **0/12 verified**.
