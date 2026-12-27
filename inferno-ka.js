@@ -887,9 +887,13 @@ function drawPendulum(renderer,game){
  for(const h of game.stagHazards){
   c.save();
   if(h.kind==='pendulum'){
-   c.strokeStyle='#e6bc72';c.lineWidth=3;c.beginPath();c.moveTo(b.x,b.y-90);c.lineTo(h.x,h.y);c.stroke();
+   // The weight begins outside the arena on some attacks. Keep its inactive
+   // preview inside the visible edge, then use the true collision position.
+   const hx=h.age<.75?clamp(h.x,WORLD.left+54,WORLD.right-54):h.x;
+   const hy=h.y;
+   c.strokeStyle='#e6bc72';c.lineWidth=3;c.beginPath();c.moveTo(b.x,b.y-90);c.lineTo(hx,hy);c.stroke();
    if(h.age<.75){c.globalAlpha=.65;c.setLineDash([7,9]);c.beginPath();c.ellipse(b.x,floor-150,310,110,0,Math.PI/2-1.28,Math.PI/2+1.28);c.stroke();}
-   effect(0,Math.floor(h.age*12)%4,h.x,h.y,84,91);
+   effect(0,Math.floor(h.age*12)%4,hx,hy,84,91);
   }else if(h.kind==='gear'){
    effect(1,(Math.floor(h.age*12)+h.spin)%4,h.x,h.y,76,76);
   }else if(h.kind==='lane'){
@@ -897,8 +901,14 @@ function drawPendulum(renderer,game){
    c.globalAlpha=n===3?Math.max(0,h.life/.34):n===2?1:.82;
    effect(2,n,h.x,floor,123,226);
   }else if(h.kind==='phase-ring'){
-   const d=h.r*2.24;
-   effect(4,h.age<.35?0:h.age<.7?1:h.age<1.25?2:3,h.x,h.y,d,d*145/134);
+   // Size the generated dial to the simulated radius. The two fine outlines
+   // expose the exact 48 px damage band instead of implying a wider hitbox.
+   const d=h.r*2,frame=h.age<.35?0:h.age<.7?1:h.age<1.25?2:3;
+   c.globalAlpha=.68;effect(4,frame,h.x,h.y,d,d*145/134);
+   if(h.age>=.55){
+    c.globalAlpha=Math.min(1,(h.age-.55)*5);c.strokeStyle='#fff7bd';c.lineWidth=2;
+    for(const r of [Math.max(0,h.r-24),h.r+24]){c.beginPath();c.arc(h.x,h.y,r,0,Math.PI*2);c.stroke();}
+   }
   }
   c.restore();
  }
@@ -922,3 +932,4 @@ Object.defineProperty(window,'grimmStatus',{get:()=>({mode:game.mode,hp:game.pla
 
 })().catch(console.error);
 })();
+
