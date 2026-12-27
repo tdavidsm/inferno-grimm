@@ -5,7 +5,7 @@
 <script>
 const byId=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
-const captureTick=Number(query.get('captureTick'));
+const captureTick=query.has('captureTick')?Number(query.get('captureTick')):NaN;
 const captureState=(query.get('captureState')||'').split('/');
 const captureOccurrence=Math.max(1,Number(query.get('captureOccurrence'))||1);
 const panel=document.createElement('section');
