@@ -1,0 +1,472 @@
+{
+  "playerTicks": 1440,
+  "idle": [
+    {
+      "seed": 1,
+      "x": 81.6,
+      "ticks": 4639,
+      "mode": "dead",
+      "hits": [
+        [
+          1058,
+          "time-lanes",
+          3
+        ],
+        [
+          2712,
+          "time-lanes",
+          1
+        ],
+        [
+          4366,
+          "time-lanes",
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 1,
+      "x": 330,
+      "ticks": 1900,
+      "mode": "dead",
+      "hits": [
+        [
+          758,
+          "gear-moons",
+          3
+        ],
+        [
+          1153,
+          "time-lanes",
+          1
+        ],
+        [
+          1627,
+          "clock-bound",
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 1,
+      "x": 768,
+      "ticks": 1434,
+      "mode": "dead",
+      "hits": [
+        [
+          628,
+          "gear-moons",
+          3
+        ],
+        [
+          799,
+          "gear-moons",
+          1
+        ],
+        [
+          1161,
+          "time-lanes",
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 1,
+      "x": 1454.4,
+      "ticks": 4726,
+      "mode": "dead",
+      "hits": [
+        [
+          1145,
+          "time-lanes",
+          3
+        ],
+        [
+          2799,
+          "time-lanes",
+          1
+        ],
+        [
+          4453,
+          "time-lanes",
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 3471,
+      "x": 81.6,
+      "ticks": 4639,
+      "mode": "dead",
+      "hits": [
+        [
+          1058,
+          "time-lanes",
+          3
+        ],
+        [
+          2712,
+          "time-lanes",
+          1
+        ],
+        [
+          4366,
+          "time-lanes",
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 3471,
+      "x": 330,
+      "ticks": 1900,
+      "mode": "dead",
+      "hits": [
+        [
+          765,
+          "gear-moons",
+          3
+        ],
+        [
+          1153,
+          "time-lanes",
+          1
+        ],
+        [
+          1627,
+          "clock-bound",
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 3471,
+      "x": 768,
+      "ticks": 1434,
+      "mode": "dead",
+      "hits": [
+        [
+          631,
+          "gear-moons",
+          3
+        ],
+        [
+          802,
+          "gear-moons",
+          1
+        ],
+        [
+          1161,
+          "time-lanes",
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 3471,
+      "x": 1454.4,
+      "ticks": 4726,
+      "mode": "dead",
+      "hits": [
+        [
+          1145,
+          "time-lanes",
+          3
+        ],
+        [
+          2799,
+          "time-lanes",
+          1
+        ],
+        [
+          4453,
+          "time-lanes",
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 3542148703,
+      "x": 81.6,
+      "ticks": 4639,
+      "mode": "dead",
+      "hits": [
+        [
+          1058,
+          "time-lanes",
+          3
+        ],
+        [
+          2712,
+          "time-lanes",
+          1
+        ],
+        [
+          4366,
+          "time-lanes",
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 3542148703,
+      "x": 330,
+      "ticks": 1900,
+      "mode": "dead",
+      "hits": [
+        [
+          757,
+          "gear-moons",
+          3
+        ],
+        [
+          1153,
+          "time-lanes",
+          1
+        ],
+        [
+          1627,
+          "clock-bound",
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 3542148703,
+      "x": 768,
+      "ticks": 1434,
+      "mode": "dead",
+      "hits": [
+        [
+          628,
+          "gear-moons",
+          3
+        ],
+        [
+          799,
+          "gear-moons",
+          1
+        ],
+        [
+          1161,
+          "time-lanes",
+          0
+        ]
+      ]
+    },
+    {
+      "seed": 3542148703,
+      "x": 1454.4,
+      "ticks": 4726,
+      "mode": "dead",
+      "hits": [
+        [
+          1145,
+          "time-lanes",
+          3
+        ],
+        [
+          2799,
+          "time-lanes",
+          1
+        ],
+        [
+          4453,
+          "time-lanes",
+          0
+        ]
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "seed": 1,
+      "shift": -5,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 1200,
+      "ticks": 1434
+    },
+    {
+      "seed": 1,
+      "shift": -2,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 1040,
+      "ticks": 1641
+    },
+    {
+      "seed": 1,
+      "shift": -1,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 1040,
+      "ticks": 1642
+    },
+    {
+      "seed": 1,
+      "shift": 0,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 1040,
+      "ticks": 1643
+    },
+    {
+      "seed": 1,
+      "shift": 1,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 1040,
+      "ticks": 1644
+    },
+    {
+      "seed": 1,
+      "shift": 2,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 1040,
+      "ticks": 1645
+    },
+    {
+      "seed": 1,
+      "shift": 5,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 1040,
+      "ticks": 1648
+    },
+    {
+      "seed": 3471,
+      "shift": -5,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 1200,
+      "ticks": 1434
+    },
+    {
+      "seed": 3471,
+      "shift": -2,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 900,
+      "ticks": 1940
+    },
+    {
+      "seed": 3471,
+      "shift": -1,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 80,
+      "ticks": 2888
+    },
+    {
+      "seed": 3471,
+      "shift": 0,
+      "mode": "won",
+      "damage": 0,
+      "hp": 5,
+      "boss": 0,
+      "ticks": 2215
+    },
+    {
+      "seed": 3471,
+      "shift": 1,
+      "mode": "won",
+      "damage": 0,
+      "hp": 5,
+      "boss": 0,
+      "ticks": 2216
+    },
+    {
+      "seed": 3471,
+      "shift": 2,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 960,
+      "ticks": 1620
+    },
+    {
+      "seed": 3471,
+      "shift": 5,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 940,
+      "ticks": 1040
+    },
+    {
+      "seed": 3542148703,
+      "shift": -5,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 1200,
+      "ticks": 1434
+    },
+    {
+      "seed": 3542148703,
+      "shift": -2,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 900,
+      "ticks": 1940
+    },
+    {
+      "seed": 3542148703,
+      "shift": -1,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 80,
+      "ticks": 2888
+    },
+    {
+      "seed": 3542148703,
+      "shift": 0,
+      "mode": "won",
+      "damage": 0,
+      "hp": 5,
+      "boss": 0,
+      "ticks": 2215
+    },
+    {
+      "seed": 3542148703,
+      "shift": 1,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 1020,
+      "ticks": 1644
+    },
+    {
+      "seed": 3542148703,
+      "shift": 2,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 960,
+      "ticks": 1620
+    },
+    {
+      "seed": 3542148703,
+      "shift": 5,
+      "mode": "dead",
+      "damage": 6,
+      "hp": 0,
+      "boss": 940,
+      "ticks": 1039
+    }
+  ]
+}

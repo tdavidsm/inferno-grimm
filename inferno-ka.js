@@ -627,10 +627,13 @@ class Renderer{
   }
   const zoom=1.1,targetX=clamp(p.x,640/zoom,WORLD.width-640/zoom);this.cameraX??=targetX;this.cameraX=lerp(this.cameraX,targetX,1-Math.exp(-dt*6));c.save();c.translate(640,552);c.scale(zoom,zoom);c.translate(-this.cameraX,-WORLD.ground);
   c.drawImage(this.backgroundCache[0],ox-4,-3,WORLD.width+8,WORLD.height+5);
-  c.drawImage(this.backgroundCache[1],0,WORLD.ground,WORLD.width,WORLD.height-WORLD.ground);
+  if(game.encounterId){
+   c.drawImage(this.assets.arena,0,0,1280,620,0,0,WORLD.width,WORLD.ground);
+   c.drawImage(this.assets.arena,0,620,1280,100,0,WORLD.ground,WORLD.width,WORLD.height-WORLD.ground);
+  }else c.drawImage(this.backgroundCache[1],0,WORLD.ground,WORLD.width,WORLD.height-WORLD.ground);
   if(game.mode==='title'){c.fillStyle='rgba(9,4,13,.15)';c.fillRect(0,0,1280,720);}
   if(b.attack==='puffer'&&game.mode==='playing'){c.fillStyle=`rgba(105,0,27,${.06+Math.sin(t*2)*.025})`;c.fillRect(0,0,1280,720);}
-  for(const e of this.embers){const y=(e.y-t*e.speed)%680;this.effect('ember',e.x+Math.sin(t*.35+e.phase)*14,(y+680)%680,e.s*2,.2+Math.sin(t+e.phase)*.08);}
+  if(!game.encounterId)for(const e of this.embers){const y=(e.y-t*e.speed)%680;this.effect('ember',e.x+Math.sin(t*.35+e.phase)*14,(y+680)%680,e.s*2,.2+Math.sin(t+e.phase)*.08);}
   c.save();if(!this.reduced)c.translate(Math.sin(t*89)*this.shake*.9,Math.cos(t*73)*this.shake*.5);
   if(b.attack==='inferno'&&b.age<3){c.save();c.globalAlpha=.35+.65*clamp(b.age/3,0,1);c.drawImage(this.infernoWarning,b.x-INFERNO_RADIUS,b.y-150-INFERNO_RADIUS,INFERNO_RADIUS*2,INFERNO_RADIUS+158);c.restore();}
   for(const q of game.blasts)if(q.age<2){c.save();c.beginPath();c.rect(0,0,WORLD.width,WORLD.ground+8);c.clip();c.globalAlpha=.45+.55*clamp(q.age/2,0,1);c.drawImage(this.blastWarning,q.x-q.r,q.y-q.r,q.r*2,q.r*2);c.restore();}
@@ -655,6 +658,7 @@ class Renderer{
    if(b.visible&&!['dead','won'].includes(game.mode)&&game.encounterId!=='pendulum-stag'){
     this.grimm(game,b.x,b.y);
    }
+   if(game.encounterId)c.filter='hue-rotate(275deg) saturate(.85) brightness(.8)';
    for(const trail of game.trails)this.sprite(trail.shade?'shade-dash':'knight',trail.shade?3:25,trail.x,trail.y,trail.shade?.4:.45,trail.facing<0,trail.life/.2*.25);
    if(p.wings>0)this.sprite('wings',Math.min(11,Math.floor((.45-p.wings)/.45*12)),p.x,p.y-32,.45);
    const alpha=p.invuln>0&&game.mode==='playing'?(Math.floor(t*16)%2?.4:1):1;if(p.dark)this.sprite('descending-dark',Math.min(7,Math.floor(p.dark*18)),p.x,p.y,.3);else if(p.dash>0&&p.shadeDash)this.sprite('shade-dash',Math.min(7,Math.floor((.18-p.dash)/.18*8)),p.x,p.y,.4,p.facing<0);else this.rig.paint(c,'knight',this.knightTransition.sample(this.playerFrame(p,game),game.mode==='paused'?0:dt),{x:p.x,y:p.y,scale:.45,flip:p.facing<0,alpha,phase,cloth:this.reduced?0:2});
@@ -675,12 +679,13 @@ class Renderer{
   for(const q of game.spells){if(q.kind==='dark'){this.sprite('descending-dark',8+Math.min(7,Math.floor(q.age/(q.duration||.5)*8)),q.x,q.y,q.radius*2/256,false,clamp(q.life/.2,0,1));continue;}if(q.kind==='shriek'){this.shriek(q);continue;}const frame=q.age<.12?Math.min(3,Math.floor(q.age/.03)):q.life<.15?8+Math.min(3,Math.floor((.15-q.life)/.0375)):4+Math.floor(q.age*18)%4;this.sprite('shade-soul',frame,lerp(q.previousX??q.x,q.x,interpolation),q.y,.48,q.vx<0);}
   for(const q of game.projectiles)this.sprite('grimm-fireballs',Math.floor(q.age/(q.duration||.5)*8)%this.assets.atlas['grimm-fireballs'].length,q.x,q.y,(q.size??72)/172*1.68,false,1,Math.atan2(q.vy,q.vx)-Math.PI);
 
+  if(game.encounterId)c.filter='none';
   for(const e of game.effects){const fade=clamp(e.life/e.maxLife,0,1);this.effect(e.kind,e.x,e.y,(e.kind==='dust'?90:130)*e.scale,fade,e.kind==='dust'?Math.PI/2:0);}
   if(game.columns.length){c.save();c.globalAlpha=clamp(b.age/.3,0,1)*clamp((COLUMN_DURATION-b.age)/.15,0,1);const haze=c.createLinearGradient(0,0,0,210);haze.addColorStop(0,'#66091d');haze.addColorStop(.25,'rgba(112,9,29,.97)');haze.addColorStop(.65,'rgba(115,9,30,.55)');haze.addColorStop(1,'rgba(100,5,25,0)');c.fillStyle=haze;c.fillRect(0,0,1280,210);c.restore();}
   if(b.attack==='plunge'&&b.plungeWarning>0){const progress=1-b.plungeWarning/.5;for(let i=0;i<7;i++){const angle=i*Math.PI*2/7;this.effect('teleport',b.x+Math.cos(angle)*(35+progress*55),b.startY-65+Math.sin(angle)*45,220+progress*70,.65);}}
   if(game.superAnthony&&game.mode!=='title')this.debugAreas(game);
   if(game.encounterId!=='pendulum-stag'&&(game.mode==='intro'||(game.mode==='paused'&&game.resumeMode==='intro'))){const a=game.modeTime;for(let i=0;i<7;i++)this.effect('teleport',b.x+Math.sin(i*2.4)*90,b.y-60+Math.cos(i*2.4)*50,260,Math.max(0,1-a/.8)*.8);c.save();c.globalCompositeOperation='screen';this.effect('impact',b.x,b.y-80,260,Math.max(0,1-a/.45));c.restore();}
-  c.restore();c.restore();this.effect('candle',44+ox*2,602,132,.8);this.effect('candle',1236+ox*2,602,132,.8);
+  c.restore();c.restore();if(!game.encounterId){this.effect('candle',44+ox*2,602,132,.8);this.effect('candle',1236+ox*2,602,132,.8);}
   if(this.flash>0){c.fillStyle=`rgba(245,222,218,${this.flash*.1})`;c.fillRect(0,0,1280,720);}
   if(game.mode!=='title')this.hud(game);
   if(game.mode==='dying'){c.fillStyle=`rgba(9,5,15,${clamp((game.modeTime-.8)/3,0,.45)})`;c.fillRect(0,0,1280,720);}c.restore();
@@ -755,10 +760,10 @@ const STAG_ATTACK_SVG=`<svg xmlns="http://www.w3.org/2000/svg" width="1920" heig
 <defs><filter id="g"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="gear"><stop stop-color="#fff8c5"/><stop offset=".45" stop-color="#d19a3a"/><stop offset="1" stop-color="#4b2a19"/></radialGradient></defs>
 <rect width="1920" height="180" fill="none"/>
 <g stroke-linecap="round">
- <g transform="translate(80 20) rotate(-42 0 0)"><path d="M0 0V88" stroke="#ead180" stroke-width="8"/><circle cy="112" r="28" fill="#d6a33d" stroke="#fff0a2" stroke-width="6" filter="url(#g)"/></g>
- <g transform="translate(240 15) rotate(-15 0 0)"><path d="M0 0V88" stroke="#ead180" stroke-width="8"/><circle cy="112" r="30" fill="#e4b64c" stroke="#fff0a2" stroke-width="7" filter="url(#g)"/></g>
- <g transform="translate(400 15) rotate(18 0 0)"><path d="M0 0V88" stroke="#ead180" stroke-width="8"/><circle cy="112" r="31" fill="#f0c858" stroke="#fff8c5" stroke-width="8" filter="url(#g)"/></g>
- <g transform="translate(560 20) rotate(44 0 0)"><path d="M0 0V88" stroke="#ead180" stroke-width="8"/><circle cy="112" r="28" fill="#d6a33d" stroke="#fff0a2" stroke-width="6" filter="url(#g)"/></g>
+ <g transform="translate(80 90) rotate(0)"><circle r="35" fill="url(#gear)" stroke="#fff1a2" stroke-width="3"/><circle r="24" fill="#163d46" stroke="#f4c761" stroke-width="4"/><path d="M0-30L8-8 30 0 8 8 0 30-8 8-30 0-8-8Z" fill="#ffdc80"/><circle r="5" fill="white" filter="url(#g)"/></g>
+ <g transform="translate(240 90) rotate(22.5)"><circle r="35" fill="url(#gear)" stroke="#fff1a2" stroke-width="3"/><circle r="24" fill="#163d46" stroke="#f4c761" stroke-width="4"/><path d="M0-30L8-8 30 0 8 8 0 30-8 8-30 0-8-8Z" fill="#ffdc80"/><circle r="6" fill="white" filter="url(#g)"/></g>
+ <g transform="translate(400 90) rotate(45)"><circle r="35" fill="url(#gear)" stroke="#fff1a2" stroke-width="3"/><circle r="24" fill="#163d46" stroke="#f4c761" stroke-width="4"/><path d="M0-30L8-8 30 0 8 8 0 30-8 8-30 0-8-8Z" fill="#ffdc80"/><circle r="7" fill="white" filter="url(#g)"/></g>
+ <g transform="translate(560 90) rotate(67.5)"><circle r="35" fill="url(#gear)" stroke="#fff1a2" stroke-width="3"/><circle r="24" fill="#163d46" stroke="#f4c761" stroke-width="4"/><path d="M0-30L8-8 30 0 8 8 0 30-8 8-30 0-8-8Z" fill="#ffdc80"/><circle r="8" fill="white" filter="url(#g)"/></g>
 </g>
 <g fill="url(#gear)" stroke="#fff0a2" stroke-width="5">
  <path transform="translate(720 90)" d="M0-54L11-38 30-45 33-25 53-20 43-2 57 12 40 23 43 44 22 43 10 60-5 45-25 53-29 32-50 28-40 8-56-5-38-18-42-38-20-39z"/>
@@ -791,7 +796,11 @@ const STAG_ARENA_SVG=`<svg xmlns="http://www.w3.org/2000/svg" width="1280" heigh
 <g fill="#0a1114" stroke="#5f8c7f" stroke-width="4"><path d="M75 620V280l38-54 38 54v340z"/><path d="M1129 620V280l38-54 38 54v340z"/></g>
 <g fill="#e9c65e" opacity=".7"><circle cx="113" cy="300" r="7"/><circle cx="1167" cy="300" r="7"/><circle cx="640" cy="330" r="9"/></g>
 </svg>`;
-const svgImage=svg=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+const svgImage=svg=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{
+ const sheet=document.createElement('canvas');
+ sheet.width=image.naturalWidth;sheet.height=image.naturalHeight;
+ sheet.getContext('2d').drawImage(image,0,0);resolve(sheet);
+};image.onerror=reject;image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
 class PendulumEncounter extends Encounter{
  constructor(seed=3471){super(seed);this.encounterId='pendulum-stag';this.reset('title');}
  reset(mode='intro'){
@@ -800,7 +809,7 @@ class PendulumEncounter extends Encounter{
   this.stagHazards=[];this.phase=1;this.phaseShown=false;this.attackIndex=0;
   Object.assign(this.boss,{x:900,y:WORLD.ground,hp:1200,maxHp:1200,attack:'idle',stage:'idle',visible:true,vulnerable:false,contact:false,serial:0,frame:0});
  }
- start(){this.seed=crypto.getRandomValues(new Uint32Array(1))[0];this.reset('intro');this.boss.x=WORLD.width/2;this.boss.y=WORLD.ground;this.emit('start');}
+ start(seed=crypto.getRandomValues(new Uint32Array(1))[0]){this.initialSeed=this.seed=seed>>>0;this.reset('intro');this.boss.x=WORLD.width/2;this.boss.y=WORLD.ground;this.emit('start');}
  bossBox(){const b=this.boss;return{x:b.x-98,y:b.y-174,w:196,h:174};}
  nextAttack(){
   const set=this.phase===1?['pendulum','gear-moons','time-lanes','clock-bound']:['pendulum','time-lanes','clock-bound','gear-moons'];
@@ -809,7 +818,7 @@ class PendulumEncounter extends Encounter{
  }
  beginStagAttack(kind){
   const b=this.boss,p=this.player;b.attack=kind;b.age=0;b.flags=new Set();b.serial++;b.stage='anticipation';b.visible=true;b.vulnerable=false;b.contact=false;b.frame=0;
-  if(kind==='pendulum'){b.x=p.x<WORLD.width/2?1000:430;b.y=WORLD.ground;b.facing=p.x<b.x?-1:1;}
+  if(kind==='pendulum'){b.x=clamp(p.x+(p.x<768?1:-1)*(260+this.random()*80),350,1186);b.y=WORLD.ground;b.facing=p.x<b.x?-1:1;}
   if(kind==='gear-moons'){b.x=p.x<WORLD.width/2?1020:410;b.y=WORLD.ground;b.facing=p.x<b.x?-1:1;}
   if(kind==='time-lanes'){b.x=WORLD.width/2;b.y=WORLD.ground;b.facing=p.x<b.x?-1:1;}
   if(kind==='clock-bound'){b.x=p.x<WORLD.width/2?1040:400;b.y=WORLD.ground;b.facing=b.x>p.x?-1:1;b.startX=b.x;b.targetX=b.facing>0?1040:400;}
@@ -832,14 +841,14 @@ class PendulumEncounter extends Encounter{
    if(t>2.65)this.finishStagAttack();return;
   }
   if(b.attack==='gear-moons'){
-   b.stage=t<.55?'tell':t<2.9?'active':'recovery';b.frame=t<.55?0:3;b.vulnerable=true;b.contact=true;
-   for(let i=0;i<(this.phase===1?4:6);i++)if(t>=.55+i*.38)this.onceStag('gear'+i,()=>{const dx=p.x-b.x,dy=p.y-60-(b.y-100),d=Math.max(1,Math.hypot(dx,dy));const speed=310+(i%2)*55;this.stagHazards.push({kind:'gear',age:0,life:5,x:b.x+b.facing*70,y:b.y-105,vx:dx/d*speed,vy:dy/d*speed-55,r:34,spin:i});});
+   b.stage=t<.55?'tell':t<2.9?'active':'recovery';if(t>=2.9)this.stagHazards=[];b.frame=t<.55?0:3;b.vulnerable=true;b.contact=true;
+   for(let i=0;i<(this.phase===1?4:6);i++)if(t>=.55+i*.38)this.onceStag('gear'+i,()=>{const dx=p.x-b.x,dy=p.y-60-(b.y-100),d=Math.max(1,Math.hypot(dx,dy));const speed=310+(i%2)*55+this.random()*40;this.stagHazards.push({kind:'gear',age:0,life:5,x:b.x+b.facing*70,y:b.y-105,vx:dx/d*speed,vy:dy/d*speed-55,r:34,spin:i});});
    if(t>3.35)this.finishStagAttack();return;
   }
   if(b.attack==='time-lanes'){
-   b.stage=t<.5?'tell':t<3.15?'active':'recovery';b.frame=t<.5?5:4;b.vulnerable=true;b.contact=true;
+   b.stage=t<1.03?'tell':t<(this.phase===1?2.75:3.48)?'active':'recovery';b.frame=t<.5?5:4;b.vulnerable=true;b.contact=t>=.5;
    const count=this.phase===1?5:7;
-   for(let i=0;i<count;i++)if(t>=.35+i*.36)this.onceStag('lane'+i,()=>{const order=this.phase===1?i:count-1-i;const gap=190,x=clamp(p.x+(order-Math.floor(count/2))*gap,WORLD.left+70,WORLD.right-70);this.stagHazards.push({kind:'lane',age:0,life:1.3,x,warn:.68,active:.28,index:i});});
+   for(let i=0;i<count;i++)if(t>=.35+i*.36)this.onceStag('lane'+i,()=>{const order=this.phase===1?i:count-1-i;const gap=170+this.random()*30,x=clamp(p.x+(order-Math.floor(count/2))*gap,WORLD.left+34,WORLD.right-34);this.stagHazards.push({kind:'lane',age:0,life:1.3,x,warn:.68,active:.28,index:i});});
    if(t>3.6)this.finishStagAttack();return;
   }
   if(b.attack==='clock-bound'){
@@ -853,10 +862,17 @@ class PendulumEncounter extends Encounter{
  updateHazards(dt){
   const p=this.player;this.updateSpells(dt);
   for(const h of this.stagHazards){h.age+=dt;h.life-=dt;
-   if(h.kind==='pendulum'){const swing=clamp((h.age-.18)/1.25,0,1),angle=lerp(-1.05,1.05,swing)*h.direction;h.x=h.boss.x+Math.sin(angle)*235;h.y=h.boss.y-155+Math.cos(angle)*235;if(h.age>.22&&h.age<1.65&&Math.hypot(p.x-h.x,(p.y-28)-h.y)<52)this.hurtPlayer(Math.sign(p.x-h.x)||1);}
+   if(h.kind==='pendulum'){
+    const u=clamp((h.age-.75)/1.30,0,1);
+    const angle=-1.28*Math.cos(Math.PI*u)*h.direction;
+    h.x=h.boss.x+310*Math.sin(angle);
+    h.y=WORLD.ground-40-110*(1-Math.cos(angle));
+    const dx=clamp(h.x,p.x-12,p.x+12)-h.x,dy=clamp(h.y,p.y-51,p.y-3)-h.y;
+    if(h.age>=.75&&h.life>0&&dx*dx+dy*dy<=35*35)this.hurtPlayer(Math.sign(p.x-h.x)||1);
+   }
    if(h.kind==='gear'){h.vy+=260*dt;h.x+=h.vx*dt;h.y+=h.vy*dt;if(h.y>WORLD.ground-h.r){h.y=WORLD.ground-h.r;h.vy=-Math.abs(h.vy)*.72;h.vx*=.94;}if(Math.hypot(p.x-h.x,(p.y-30)-h.y)<h.r+18)this.hurtPlayer(Math.sign(h.vx)||1);if(h.x<WORLD.left-80||h.x>WORLD.right+80)h.life=0;}
    if(h.kind==='lane'&&h.age>h.warn&&h.age<h.warn+h.active&&Math.abs(p.x-h.x)<51&&p.y>WORLD.ground-210)this.hurtPlayer(Math.sign(p.x-h.x)||1);
-   if(h.kind==='phase-ring'){h.r=h.age*460;if(h.age>.35&&Math.abs(Math.hypot(p.x-h.x,(p.y-30)-h.y)-h.r)<24)this.hurtPlayer(Math.sign(p.x-h.x)||1);}
+   if(h.kind==='phase-ring'){h.r=h.age*460;if(h.age>=.7&&Math.abs(Math.hypot(p.x-h.x,(p.y-30)-h.y)-h.r)<24)this.hurtPlayer(Math.sign(p.x-h.x)||1);}
   }
   this.stagHazards=this.stagHazards.filter(h=>h.life>0);
  }
@@ -889,7 +905,9 @@ const hide=id=>$(id).classList.add('hidden'),show=id=>$(id).classList.remove('hi
 function clearKeys(){held.clear();pressed.clear();released.clear();}
 function setEncounter(id){const stag=id==='pendulum-stag';if(stag!== (game instanceof PendulumEncounter))game=stag?new PendulumEncounter():new Encounter();game.reset('title');if(renderer&&stagArt){renderer.assets.arena=stag?stagArt.arena:legacyArena;renderer.backgroundCache=null;renderer.cameraX=undefined;canvas.style.filter=stag?'none':'';}}
 function selectBoss(){const id=$('boss-select').value,ready=id==='legacy'||id==='pendulum-stag';if(ready)setEncounter(id);const stag=id==='pendulum-stag';document.querySelector('.title-copy h1').innerHTML=stag?'THE PENDULUM<br><em>STAG</em>':'INFERNO<br><em>KING GRIMM</em>';document.querySelector('.title-copy .tagline').textContent=stag?'The clock has found its prey.':'A battle with the flame.';$('boss-summary').textContent=BOSS_ROSTER[id]+(ready?'':' Planned encounter — implementation and verification pending.');$('start').disabled=!ready;$('start').innerHTML=ready?'ENTER THE FIGHT <span>→</span>':'IN DEVELOPMENT';}
-function start(){const id=$('boss-select').value;if(!['legacy','pendulum-stag'].includes(id)){selectBoss();return;}setEncounter(id);clearKeys();game.pufferPractice=id==='legacy'&&$('puffer-practice').checked;game.superAnthony=$('super-anthony').checked;hide('title');hide('result');hide('pause');show('pause-button');game.start();canvas.focus();$('announcement').textContent=id==='pendulum-stag'?'THE PENDULUM STAG — CLOCKWORK AWAKENS':'';$('tip').textContent=id==='pendulum-stag'?'Read the chest weight, cross beneath the high arc, and move before the clock lane stamps.':'Strike to gather SOUL. Find a quiet moment, then hold A to heal. Tap A for Shade Soul; Up + tap A for Abyss Shriek.';}
+function start(){const id=$('boss-select').value;if(!['legacy','pendulum-stag'].includes(id)){selectBoss();return;}setEncounter(id);clearKeys();game.pufferPractice=id==='legacy'&&$('puffer-practice').checked;game.superAnthony=$('super-anthony').checked;hide('title');hide('result');hide('pause');show('pause-button');runTick=0;trace=[];const param=new URLSearchParams(location.search).get('stagSeed');
+game.start(id==='pendulum-stag'&&/^\d{1,10}$/.test(param)&&Number(param)<=4294967295?Number(param):undefined);
+canvas.focus();$('announcement').textContent=id==='pendulum-stag'?'THE PENDULUM STAG — CLOCKWORK AWAKENS':'';$('tip').textContent=id==='pendulum-stag'?'Read the chest weight, cross beneath the high arc, and move before the clock lane stamps.':'Strike to gather SOUL. Find a quiet moment, then hold A to heal. Tap A for Shade Soul; Up + tap A for Abyss Shriek.';}
 function title(){clearKeys();hide('result');hide('pause');hide('pause-button');show('title');game.reset('title');$('start').focus();}
 function pause(){if(['playing','intro'].includes(game.mode)){game.pause();clearKeys();show('pause');$('resume').focus();}}
 function resume(){game.resume();hide('pause');clearKeys();canvas.focus();}
@@ -898,19 +916,33 @@ $('new-window').onclick=()=>{const pop=window.open('','_blank','popup,width=1280
 $('boss-select').onchange=selectBoss;$('start').onclick=start;$('restart').onclick=start;$('resume').onclick=resume;$('quit').onclick=title;$('result-quit').onclick=title;$('pause-button').onclick=pause;
 $('sound').hidden=true;$('sound').onclick=async()=>{try{const on=await sound.toggle();$('sound').setAttribute('aria-pressed',String(on));$('sound').querySelector('span').textContent=on?'ON':'OFF';}catch{$('sound').querySelector('span').textContent='UNAVAILABLE';}};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('stage').requestFullscreen();}catch{$('tip').textContent='Fullscreen is unavailable in this browser. The game still works in this window.';}};
-window.addEventListener('keydown',e=>{if(!keys.has(e.code))return;if(e.code==='Enter'&&e.target instanceof HTMLButtonElement)return;e.preventDefault();if(e.code==='Escape'&&!e.repeat){if(game.mode==='paused')resume();else pause();return;}if(e.code==='Enter'&&!e.repeat){if(['title','dead','won'].includes(game.mode))start();return;}if(!held.has(e.code))pressed.add(e.code);held.add(e.code);});
+window.addEventListener('keydown',e=>{if(e.target===$('boss-select')||!keys.has(e.code))return;if(e.code==='Enter'&&e.target instanceof HTMLButtonElement)return;e.preventDefault();if(e.code==='Escape'&&!e.repeat){if(game.mode==='paused')resume();else pause();return;}if(e.code==='Enter'&&!e.repeat){if(['title','dead','won'].includes(game.mode))start();return;}if(!held.has(e.code))pressed.add(e.code);held.add(e.code);});
 window.addEventListener('keyup',e=>{if(keys.has(e.code)){e.preventDefault();held.delete(e.code);released.add(e.code);}});
 window.addEventListener('blur',()=>{clearKeys();pause();});document.addEventListener('visibilitychange',()=>{if(document.hidden){clearKeys();pause();}});
 window.addEventListener('resize',()=>renderer?.resize());document.addEventListener('fullscreenchange',()=>setTimeout(()=>renderer?.resize(),50));
 try{const assets=await loadAssets(embeddedAssets);[stagArt]=await Promise.all([Promise.all([svgImage(STAG_BOSS_SVG),svgImage(STAG_ATTACK_SVG),svgImage(STAG_ARENA_SVG)]).then(([boss,attacks,arena])=>({boss,attacks,arena}))]);legacyArena=assets.arena;renderer=new Renderer(canvas,assets);hide('loading');show('title');selectBoss();}catch(e){$('loading').innerHTML='<p>The lanterns could not be lit.</p><p>Some game assets could not load. Please reload and try again.</p>';console.error(e);throw e;}
 let fpsFrames=0,fpsElapsed=0,fps=0;const keyNodes=new Map();for(const [code,label]of [['ArrowLeft','\u2190'],['ArrowRight','\u2192'],['ArrowUp','\u2191'],['ArrowDown','\u2193'],['KeyZ','Z'],['KeyX','X'],['KeyC','C'],['KeyA','A'],['Escape','Esc'],['Enter','Enter']]){const el=document.createElement('kbd');el.textContent=label;$('key-viewer').append(el);keyNodes.set(code,el);}
 function drawPendulum(renderer,game){
- if(!(game instanceof PendulumEncounter)||!stagArt)return;const c=renderer.ctx,b=game.boss,t=game.time;c.save();c.setTransform(renderer.canvas.width/1280,0,0,renderer.canvas.height/720,0,0);c.translate(640,552);c.scale(1.1,1.1);c.translate(-(renderer.cameraX??640),-WORLD.ground);
- for(const h of game.stagHazards){c.save();if(h.kind==='pendulum'){const frame=Math.min(3,Math.floor(h.age*4)%4);c.drawImage(stagArt.attacks,frame*160,0,160,180,h.x-80,h.y-90,160,180);}if(h.kind==='gear'){const frame=4+(Math.floor(h.age*10)+h.spin)%4;c.translate(h.x,h.y);c.rotate(h.age*6);c.drawImage(stagArt.attacks,frame*160,0,160,180,-65,-65,130,130);}if(h.kind==='lane'){const frame=8+Math.min(3,Math.floor(h.age/Math.max(.01,h.warn)*3));c.globalAlpha=h.age<h.warn ? .45+.35*Math.sin(h.age*24) : .95;c.drawImage(stagArt.attacks,frame*160,0,160,180,h.x-80,WORLD.ground-205,160,205);}if(h.kind==='phase-ring'){c.strokeStyle='#8cead0';c.globalAlpha=Math.max(0,1-h.age/1.45);c.lineWidth=10;c.beginPath();c.arc(h.x,h.y,h.r||0,0,Math.PI*2);c.stroke();}c.restore();}
+ if(!(game instanceof PendulumEncounter)||!stagArt)return;const c=renderer.ctx,b={...game.boss},t=game.time;if(game.mode==='intro'||(game.mode==='paused'&&game.resumeMode==='intro'))b.y=WORLD.ground-170*(1-game.modeTime/.8);c.save();c.setTransform(renderer.canvas.width/1280,0,0,renderer.canvas.height/720,0,0);c.translate(640,552);c.scale(1.1,1.1);c.translate(-(renderer.cameraX??640),-WORLD.ground);
+ for(const h of game.stagHazards){c.save();if(h.kind==='pendulum'){
+   c.strokeStyle='#c49a52';c.lineWidth=4;c.beginPath();c.moveTo(b.x,b.y-100);c.lineTo(h.x,h.y);c.stroke();
+   if(h.age<.75){c.globalAlpha=.55;c.setLineDash([7,9]);c.beginPath();c.ellipse(b.x,WORLD.ground-150,310,110,0,Math.PI/2-1.28,Math.PI/2+1.28);c.stroke();}
+   c.drawImage(stagArt.attacks,160*(Math.floor(h.age*12)%4),0,160,180,h.x-80,h.y-90,160,180);
+  }if(h.kind==='gear'){const frame=4+(Math.floor(h.age*10)+h.spin)%4;c.translate(h.x,h.y);c.rotate(h.age*6);c.drawImage(stagArt.attacks,frame*160,0,160,180,-65,-65,130,130);}if(h.kind==='lane'){const frame=8+Math.min(3,Math.floor(h.age/Math.max(.01,h.warn)*3));c.globalAlpha=h.age<h.warn ? .45+.35*Math.sin(h.age*24) : .95;c.drawImage(stagArt.attacks,frame*160,0,160,180,h.x-80,WORLD.ground-205,160,205);}if(h.kind==='phase-ring'){c.strokeStyle='#8cead0';c.globalAlpha=Math.max(0,1-h.age/1.45);c.lineWidth=10;c.beginPath();c.arc(h.x,h.y,h.r||0,0,Math.PI*2);c.stroke();}c.restore();}
  if(!['dead','won'].includes(game.mode)){let frame=b.stage==='tell'?1:b.stage==='active'?2:b.stage==='phase-active'?5:b.stage==='recovery'?0:Math.floor(t*6)%2?3:4;frame=clamp(frame,0,5);c.save();if(b.facing<0){c.translate(b.x*2,0);c.scale(-1,1);}c.drawImage(stagArt.boss,frame*240,0,240,240,b.x-120,b.y-225,240,240);c.restore();}
- c.restore();if(game.mode!=='title')renderer.hud(game);
+ c.restore();
 }
-function frame(now){const realDt=Math.max(.001,(now-previous)/1000);fpsFrames++;fpsElapsed+=realDt;if(fpsElapsed>=.25){fps=Math.round(fpsFrames/fpsElapsed);fpsFrames=0;fpsElapsed=0;}const active=game.superAnthony&&game.mode!=='title';$('debug-stats').classList.toggle('hidden',!active);$('key-viewer').classList.toggle('hidden',!active);if(active){$('debug-stats').textContent=`${game.elapsed.toFixed(2)} s \u00b7 ${fps} FPS`;for(const [key,el]of keyNodes)el.classList.toggle('pressed',held.has(key));}const dt=Math.min((now-previous)/1000,.05);previous=now;accumulator+=dt;while(accumulator>=1/120){game.update(1/120,{held,pressed,released});pressed.clear();released.clear();accumulator-=1/120;}for(const e of game.events){sound.event(e.type);if(e.type==='hit'){renderer.shake=.8;renderer.flash=.3;}if(e.type==='inferno-blast'){renderer.shake=9;renderer.flash=.8;}if(e.type==='hurt'){renderer.shake=Math.max(renderer.shake,2);renderer.flash=Math.max(renderer.flash,.6);}if(e.type==='dead')result(false);if(e.type==='won')result(true);}game.events=[];canvas.dataset.state=JSON.stringify({encounter:game.encounterId||'legacy',mode:game.mode,seed:game.seed,elapsed:Number(game.elapsed.toFixed(3)),hp:game.player.hp,bossHp:game.boss.hp,attack:game.boss.attack,stage:game.boss.stage,hazards:game.stagHazards?.length||0});renderer.draw(game,dt,accumulator/(1/120));drawPendulum(renderer,game);sound.update(game.mode!=='paused');requestAnimationFrame(frame);}
+const replayPage=location.pathname.endsWith('/tests/stag.html');
+let runTick=0,trace=[];
+Object.defineProperty(window,'encounterReplay',{get:()=>({id:game.encounterId||'legacy',seed:game.initialSeed,hz:120,ticks:runTick,changes:trace.map(row=>row.slice())})});
+function frame(now){const realDt=Math.max(.001,(now-previous)/1000);fpsFrames++;fpsElapsed+=realDt;if(fpsElapsed>=.25){fps=Math.round(fpsFrames/fpsElapsed);fpsFrames=0;fpsElapsed=0;}const active=game.superAnthony&&game.mode!=='title';$('debug-stats').classList.toggle('hidden',!active);$('key-viewer').classList.toggle('hidden',!active);if(active){$('debug-stats').textContent=`${game.elapsed.toFixed(2)} s \u00b7 ${fps} FPS`;for(const [key,el]of keyNodes)el.classList.toggle('pressed',held.has(key));}const dt=Math.min((now-previous)/1000,.05);previous=now;accumulator+=dt;while(accumulator>=1/120){if(game.encounterId&&['intro','playing','dying','victory'].includes(game.mode)){
+ if(replayPage)window.dispatchEvent(new CustomEvent('encounter-tick',{detail:runTick}));
+ const snapshot=[...held].sort().join(','),down=[...pressed].join(','),up=[...released].join(',');
+ if(down||up||snapshot!==(trace.at(-1)?.[1]??''))trace.push([runTick,snapshot,down,up]);
+ runTick++;
+ if(game.elapsed>1.2&&$('announcement').textContent)$('announcement').textContent='';
+}
+game.update(1/120,{held,pressed,released});pressed.clear();released.clear();accumulator-=1/120;}for(const e of game.events){sound.event(e.type);if(e.type==='hit'){renderer.shake=.8;renderer.flash=.3;}if(e.type==='inferno-blast'){renderer.shake=9;renderer.flash=.8;}if(e.type==='hurt'){renderer.shake=Math.max(renderer.shake,2);renderer.flash=Math.max(renderer.flash,.6);}if(e.type==='dead')result(false);if(e.type==='won')result(true);}game.events=[];canvas.dataset.state=JSON.stringify({encounter:game.encounterId||'legacy',mode:game.mode,seed:game.initialSeed??game.seed,phase:game.phase,tick:runTick,elapsed:Number(game.elapsed.toFixed(3)),damage:game.stats.damage,hp:game.player.hp,bossHp:game.boss.hp,attack:game.boss.attack,stage:game.boss.stage,hazards:game.stagHazards?.length||0});renderer.draw(game,dt,accumulator/(1/120));drawPendulum(renderer,game);sound.update(game.mode!=='paused');requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 Object.defineProperty(window,'grimmStatus',{get:()=>({mode:game.mode,hp:game.player.hp,soul:game.player.soul,player:{x:game.player.x,y:game.player.y,state:game.player.state},boss:{hp:game.boss.hp,attack:game.boss.attack,stage:game.boss.stage},assets:337,stats:{...game.stats}})});
 // Module export is consumed only by the separate local UI verification page.
