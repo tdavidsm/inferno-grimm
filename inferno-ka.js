@@ -889,6 +889,14 @@ function drawPendulum(renderer,game){
    effect(1,Math.floor(b.age*12)%4,b.x+b.facing*112,b.y-132,72,72);
    c.restore();
   }
+  if(b.attack==='time-lanes'&&b.stage==='tell'){
+   // Preview the generated clock-tower sheet from the first tell frame. The
+   // real floor warnings still spawn on their original schedule and retain
+   // their existing collision timing.
+   c.save();c.globalAlpha=.42+.22*Math.sin(b.age*16);
+   effect(2,0,b.x+b.facing*118,b.y-116,58,106);
+   c.restore();
+  }
   if(leap&&b.age>=1.55&&b.age<2.03)effect(3,Math.floor((b.age-1.55)/.12),b.x,floor,225,100);
  }
  for(const h of game.stagHazards){
