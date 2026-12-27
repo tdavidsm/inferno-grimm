@@ -21,7 +21,15 @@ This changes no game source, simulation, player state, boss state, input timing 
 
 The first hosted semantic smoke exposed a null-query defect: JavaScript converted a missing `captureTick` to zero and paused at the first update. The missing value is now explicitly `NaN`, leaving tick capture disabled unless the parameter is present. The failed run was not retained as evidence and did not change any checklist status.
 
-The corrected hosted run paused the legal hitless replay at `1/gear-moons/tell` on tick 514. Visual review found that the generated Stag and arena were clean, but the tell showed no gear-specific attack art and could be confused with the pendulum crouch. That frame is a recorded failure, not a pass. The renderer now previews an animated frame from the generated gear row beside the antlers during the existing tell window. It is visual-only and does not create a hazard or change timing, collision, damage, or player state. A committed browser retest is required before accepting the cue.
+The corrected hosted run paused the legal hitless replay at `1/gear-moons/tell` on tick 514. Visual review found that the generated Stag and arena were clean, but the tell showed no gear-specific attack art and could be confused with the pendulum crouch. That frame was recorded as a failure, not a pass. The renderer now previews an animated frame from the generated gear row beside the antlers during the existing tell window. It is visual-only and does not create a hazard or change timing, collision, damage, or player state.
+
+## Fixed cue browser retest
+
+Commit [7e5dd2c](https://github.com/tdavidsm/inferno-grimm/commit/7e5dd2c0b205cab5c62914d17353942a94607878) was served from RawGitHack in cloud Chrome. The semantic harness again paused the legal hitless replay at `1/gear-moons/tell` on tick 514 with five masks, zero damage, and 940 boss HP.
+
+[Reviewed frame](stag/stag-gear-tell-tick-514.jpg): the animated generated gear is visible above the antlers and is distinct from both the crouched boss silhouette and the Knight's Shade Dash silhouette. The complete gear, Stag, Knight, floor and health UI are inside the frame. The teal/brass gear has adequate contrast against the dark observatory and does not imply an active collision because it remains close to the braced boss before launch. No game-page errors were logged; the only errors came from the cloud-browser extension metadata URL.
+
+Measured wall time remained throttled at approximately 78.6 seconds for 514 ticks, so this does not satisfy normal-speed host verification. This retest passes only the phase-one gear tell frame; active, recovery, phase-two and the rest of the capture matrix remain open.
 
 ## Status
 

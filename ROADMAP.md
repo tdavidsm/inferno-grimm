@@ -66,7 +66,7 @@ Nothing below is passed until evidence is linked. “Measured” entries require
 - [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
 - [x] Player asset hashes and identical-input baseline regression pass — [hash gate and trace evidence](evidence/2026-12-27-player-baseline-gate.md)
 - [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
-- [Latest exact-frame review and expanded player regression](evidence/2026-12-27-stag-capture-and-player-regression.md) · [Generated-art review, inputs, measurements and known issues](evidence/stag-audit.md) · [Frames](evidence/stag/) · [Test log](evidence/stag-tests.json) · [implementation pass 1](evidence/2026-12-26-pendulum-stag-pass-1.md)
+- [Stage-addressable capture and fixed gear-tell review](evidence/2026-12-27-stage-addressable-capture.md) · [Exact-frame review and expanded player regression](evidence/2026-12-27-stag-capture-and-player-regression.md) · [Generated-art review, inputs, measurements and known issues](evidence/stag-audit.md) · [Frames](evidence/stag/) · [Test log](evidence/stag-tests.json) · [implementation pass 1](evidence/2026-12-26-pendulum-stag-pass-1.md)
 - [ ] Measured result: both routes won in Chrome, idle died and retry reset health. Wall timing and full visual coverage remain open
 - [ ] Subjective difficulty judgment: unrated until complete legal-input replays
 
