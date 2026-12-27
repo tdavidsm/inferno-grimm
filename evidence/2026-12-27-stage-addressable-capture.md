@@ -61,6 +61,20 @@ Commit [f90e6e2](https://github.com/tdavidsm/inferno-grimm/commit/f90e6e21501b5d
 
 Measured wall time was approximately 115.3 seconds for 948 simulation ticks, so this remains a throttled hosted capture and does **not** pass normal-speed verification. Subjectively, the final frame communicates the upcoming attack family, but the active lane sequence, recovery, and dodge-window fairness remain unreviewed.
 
+## Phase-one clock-lane active and recovery
+
+Commit [731974c](https://github.com/tdavidsm/inferno-grimm/commit/731974c6cd1db5388b63c035d7ca3e991cbd479e) was served in cloud Chrome. The legal seed-3471 no-input replay paused at `1/time-lanes/active` on tick 1068 with three masks, two damage taken, and 1200 boss HP.
+
+[Reviewed active frame](stag/stag-time-lanes-active-tick-1068.jpg): the first generated clock tower is anchored to the floor and fully inside the camera. Its luminous base slightly exceeds the documented ±51 px collision width, giving the player visible margin rather than hiding damage beyond the artwork. The tower, Stag, Knight, floor, health UI, and observatory are distinct and unclipped.
+
+The first recovery capture paused on tick 1284 with one mask, four damage taken, and 1200 boss HP. It failed visual review: although the final lane collision had ended, the generated shattered-tower frame remained at full brightness and still looked dangerous. That failed screenshot was not retained as passing evidence. Commit [83f416f](https://github.com/tdavidsm/inferno-grimm/commit/83f416f9a0cb1acb74c3f8c11d239ede395d1c54) reduces only the opacity of the already non-damaging generated recovery frame. Hazard lifetime, collision, damage, timing, player state, input, and sprite content are unchanged.
+
+[Reviewed fixed recovery frame](stag/stag-time-lanes-recovery-fixed-tick-1282.jpg): the same legal replay paused at tick 1282 with one mask, four damage taken, and 1200 boss HP. The shattered tower now reads as faded aftermath: its bright active base is gone and no luminous region suggests a live hitbox, while the attack remains identifiable. No game-page errors were logged during either accepted capture; only cloud-extension metadata messages appeared.
+
+Measured wall time was approximately 69.7 seconds for the active tick and 96.9 seconds for the fixed recovery tick. These remain throttled hosted captures and do **not** satisfy normal-speed verification. Subjectively the phase-one tell/active/recovery visual sequence is readable, but dodge fairness and phase-two lane variants remain unreviewed.
+
+Together with the retained tick-948 tell, this completes visual review of the phase-one clock-lane tell/active/recovery set only. It does not complete the all-attacks, all-phases capture requirement.
+
 ## Status
 
 This is capture infrastructure, not encounter acceptance. No visual checklist item is newly passed until each resulting frame is retained and visually reviewed. Pendulum Stag and the roster remain **0/12 verified**.
