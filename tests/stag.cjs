@@ -2,9 +2,9 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const src=fs.readFileSync('inferno-ka.js','utf8');
 function part(a,b){const i=src.indexOf(a),j=src.indexOf(b,i);assert(i>=0&&j>i);return src.slice(i,j)}
-const {Encounter,PendulumEncounter}=new Function('const modules={};'+part('modules["simulation"]=','modules["animation"]=')+
+const {Encounter,PendulumEncounter,WORLD,clamp}=new Function('const modules={};'+part('modules["simulation"]=','modules["animation"]=')+
  'const {Encounter,WORLD,clamp,lerp}=modules.simulation;'+part('class PendulumEncounter','const Sound=class')+
- 'return {Encounter,PendulumEncounter}')();
+ 'return {Encounter,PendulumEncounter,WORLD,clamp}')();
 const keys=s=>new Set(s?s.split(','):[]);
 function step(g,held='',pressed='',released=''){
  g.events=[];g.update(1/120,{held:keys(held),pressed:keys(pressed),released:keys(released)});
@@ -71,6 +71,27 @@ if(require.main===module){
  assert(abilityEvents.has('heal'));
  const ability={ticks:540,kinds:[...abilityKinds].sort(),hp:abilityStag.player.hp,soul:abilityStag.player.soul,
   heals:abilityStag.stats.heals,spells:abilityStag.stats.spells};
+ function hazardDamage(kind,inside){
+  const g=new PendulumEncounter();g.reset('playing');g.boss.visible=false;g.boss.contact=false;
+  g.player.hp=5;g.player.invuln=0;const h={kind,age:.8,life:2,x:600,y:330};
+  if(kind==='gear'){Object.assign(h,{r:34,vx:0,vy:0,spin:0});g.player.x=h.x+(inside?51.5:52);g.player.y=h.y+30;}
+  if(kind==='lane'){Object.assign(h,{warn:.68,active:.28});g.player.x=h.x+(inside?50.5:51);g.player.y=WORLD.ground;}
+  if(kind==='phase-ring'){h.x=500;h.y=300;const r=h.age*460;g.player.x=h.x+r+(inside?23.5:24);g.player.y=h.y+30;}
+  if(kind==='pendulum'){
+   Object.assign(h,{boss:{x:700},direction:1,age:1.4});
+   const u=clamp((h.age-.75)/1.30,0,1),angle=-1.28*Math.cos(Math.PI*u);
+   const x=h.boss.x+310*Math.sin(angle),y=WORLD.ground-40-110*(1-Math.cos(angle));
+   g.player.x=x+(inside?47:48);g.player.y=y+30;
+  }
+  g.stagHazards=[h];g.updateHazards(0);return 5-g.player.hp;
+ }
+ const collision={};
+ for(const kind of ['pendulum','gear','lane','phase-ring']){
+  const inside=hazardDamage(kind,true),outside=hazardDamage(kind,false);
+  assert.equal(inside,2,`${kind} must damage just inside its documented boundary`);
+  assert.equal(outside,0,`${kind} must not damage at its documented outside boundary`);
+  collision[kind]={inside,outside};
+ }
  const idle=[];
  for(const seed of [1,3471,3542148703])for(const x of [81.6,330,768,1454.4]){
   const g=new PendulumEncounter();g.start(seed);g.player.x=x;
@@ -86,6 +107,6 @@ if(require.main===module){
   const {mode,damage,hp,boss,ticks}=replay(seed,inputs.hitless.changes.map(([t,...a])=>[t>100?t+shift:t,...a]));
   runs.push({seed,shift,mode,damage,hp,boss,ticks});
  }
- console.log(JSON.stringify({playerTicks:1440,ability,idle,runs},null,2));
+ console.log(JSON.stringify({playerTicks:1440,ability,collision,idle,runs},null,2));
 }
 

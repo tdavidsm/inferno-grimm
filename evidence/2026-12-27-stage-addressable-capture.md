@@ -31,6 +31,14 @@ Commit [7e5dd2c](https://github.com/tdavidsm/inferno-grimm/commit/7e5dd2c0b205ca
 
 Measured wall time remained throttled at approximately 78.6 seconds for 514 ticks, so this does not satisfy normal-speed host verification. This retest passes only the phase-one gear tell frame; active, recovery, phase-two and the rest of the capture matrix remain open.
 
+## First active gear frame and collision boundaries
+
+Commit [a7c4902](https://github.com/tdavidsm/inferno-grimm/commit/a7c490239ec9622d04373567e5fe41514adb6cce) was served in cloud Chrome. The legal hitless replay paused at `1/gear-moons/active` on tick 582 with five masks, zero damage, and 920 boss HP.
+
+[Reviewed active frame](stag/stag-gear-active-tick-582.jpg): the first generated gear is fully visible at the antler-side launch point established by the tell. Its luminous teal hub and brass teeth remain distinct against the boss, Knight and observatory. The 76 px rendered gear contains its 34 px collision radius with 4 px of visible margin. The projectile is not clipped and its center aligns with the simulated hazard center. Initial overlap with the antlers reads as a launch rather than a second boss part because the same gear was previewed above the antlers during the tell.
+
+`tests/stag.cjs` now probes the exact inside/outside boundaries of all four damaging hazard families. Pendulum, gear, clock lane, and phase ring each deal two masks just inside their documented boundary and zero damage at the outside boundary. These are measured geometry checks; they do not replace the remaining browser collision and dodge tests.
+
 ## Status
 
 This is capture infrastructure, not encounter acceptance. No visual checklist item is newly passed until each resulting frame is retained and visually reviewed. Pendulum Stag and the roster remain **0/12 verified**.

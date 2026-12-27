@@ -12,6 +12,24 @@
     "heals": 1,
     "spells": 2
   },
+  "collision": {
+    "pendulum": {
+      "inside": 2,
+      "outside": 0
+    },
+    "gear": {
+      "inside": 2,
+      "outside": 0
+    },
+    "lane": {
+      "inside": 2,
+      "outside": 0
+    },
+    "phase-ring": {
+      "inside": 2,
+      "outside": 0
+    }
+  },
   "idle": [
     {
       "seed": 1,
