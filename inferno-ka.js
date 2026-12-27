@@ -889,7 +889,8 @@ function drawPendulum(renderer,game){
   if(h.kind==='pendulum'){
    // The weight begins outside the arena on some attacks. Keep its inactive
    // preview inside the visible edge, then use the true collision position.
-   const hx=h.age<.75?clamp(h.x,WORLD.left+54,WORLD.right-54):h.x;
+   const viewCenter=renderer.cameraX??640,viewHalf=640/1.1;
+   const hx=h.age<.75?clamp(h.x,viewCenter-viewHalf+54,viewCenter+viewHalf-54):h.x;
    const hy=h.y;
    c.strokeStyle='#e6bc72';c.lineWidth=3;c.beginPath();c.moveTo(b.x,b.y-90);c.lineTo(hx,hy);c.stroke();
    if(h.age<.75){c.globalAlpha=.65;c.setLineDash([7,9]);c.beginPath();c.ellipse(b.x,floor-150,310,110,0,Math.PI/2-1.28,Math.PI/2+1.28);c.stroke();}
