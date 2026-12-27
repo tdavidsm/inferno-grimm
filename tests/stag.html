@@ -19,7 +19,7 @@ const pauseForCapture=()=>{
  byId('game').dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',bubbles:true,cancelable:true}));
  byId('game').dispatchEvent(new KeyboardEvent('keyup',{code:'Escape',bubbles:true,cancelable:true}));
 };
-for(const name of ['hitless','imperfect','idle']){
+for(const name of ['hitless','imperfect','coverage','idle']){
  const button=document.createElement('button');
  button.style='background:#164c50;padding:7px;margin-right:9px';
  button.textContent=name;
