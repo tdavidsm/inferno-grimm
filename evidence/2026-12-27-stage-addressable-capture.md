@@ -39,6 +39,16 @@ Commit [a7c4902](https://github.com/tdavidsm/inferno-grimm/commit/a7c490239ec962
 
 `tests/stag.cjs` now probes the exact inside/outside boundaries of all four damaging hazard families. Pendulum, gear, clock lane, and phase ring each deal two masks just inside their documented boundary and zero damage at the outside boundary. These are measured geometry checks; they do not replace the remaining browser collision and dodge tests.
 
+## Gear recovery frame
+
+Commit [083f749](https://github.com/tdavidsm/inferno-grimm/commit/083f749bdb51db30fd24982d5a3d684aa9f3a14b) was served in cloud Chrome with the same seed-3471 legal hitless replay. The semantic harness paused at `1/gear-moons/recovery` on tick 898 with five masks, zero damage, and 600 boss HP.
+
+[Reviewed recovery frame](stag/stag-gear-recovery-tick-898.jpg): the generated gear hazards and their collision cues have cleared, the generated Stag has returned to its readable resting silhouette, and the unchanged Knight, floor, health UI, and arena remain inside the frame. No gear artwork lingers to imply a stale hitbox. The boss and Knight effects remain distinct against the observatory, with no visible clipping. The browser logged no game-page errors; its only errors were cloud-extension metadata messages.
+
+Measured wall time was approximately 120.2 seconds for 898 simulation ticks in this hosted browser, so this capture does **not** demonstrate normal-speed playback. Subjectively, the recovery frame clearly communicates that the gear attack is over, but the recovery window's fairness remains unrated until normal-speed timing and nearby input variations are exercised.
+
+Together with the retained tick-514 tell and tick-582 active frames, this completes visual review of the phase-one gear attack's tell/active/recovery set only. It does not complete the all-attacks, all-phases capture requirement.
+
 ## Status
 
 This is capture infrastructure, not encounter acceptance. No visual checklist item is newly passed until each resulting frame is retained and visually reviewed. Pendulum Stag and the roster remain **0/12 verified**.
