@@ -928,8 +928,17 @@ function drawPendulum(renderer,game){
    c.strokeStyle='#c49a52';c.lineWidth=4;c.beginPath();c.moveTo(b.x,b.y-100);c.lineTo(h.x,h.y);c.stroke();
    if(h.age<.75){c.globalAlpha=.55;c.setLineDash([7,9]);c.beginPath();c.ellipse(b.x,WORLD.ground-150,310,110,0,Math.PI/2-1.28,Math.PI/2+1.28);c.stroke();}
    c.drawImage(stagArt.attacks,160*(Math.floor(h.age*12)%4),0,160,180,h.x-80,h.y-90,160,180);
-  }if(h.kind==='gear'){const frame=4+(Math.floor(h.age*10)+h.spin)%4;c.translate(h.x,h.y);c.rotate(h.age*6);c.drawImage(stagArt.attacks,frame*160,0,160,180,-65,-65,130,130);}if(h.kind==='lane'){const frame=8+Math.min(3,Math.floor(h.age/Math.max(.01,h.warn)*3));c.globalAlpha=h.age<h.warn ? .45+.35*Math.sin(h.age*24) : .95;c.drawImage(stagArt.attacks,frame*160,0,160,180,h.x-80,WORLD.ground-205,160,205);}if(h.kind==='phase-ring'){c.strokeStyle='#8cead0';c.globalAlpha=Math.max(0,1-h.age/1.45);c.lineWidth=10;c.beginPath();c.arc(h.x,h.y,h.r||0,0,Math.PI*2);c.stroke();}c.restore();}
+  }if(h.kind==='lane'){const frame=8+Math.min(3,Math.floor(h.age/Math.max(.01,h.warn)*3));c.globalAlpha=h.age<h.warn ? .45+.35*Math.sin(h.age*24) : .95;c.drawImage(stagArt.attacks,frame*160,0,160,180,h.x-80,WORLD.ground-205,160,205);}if(h.kind==='phase-ring'){c.strokeStyle='#8cead0';c.globalAlpha=Math.max(0,1-h.age/1.45);c.lineWidth=10;c.beginPath();c.arc(h.x,h.y,h.r||0,0,Math.PI*2);c.stroke();}c.restore();}
  if(!['dead','won'].includes(game.mode)){let frame=b.stage==='tell'?1:b.stage==='active'?2:b.stage==='phase-active'?5:b.stage==='recovery'?0:Math.floor(t*6)%2?3:4;frame=clamp(frame,0,5);c.save();if(b.facing<0){c.translate(b.x*2,0);c.scale(-1,1);}c.drawImage(stagArt.boss,frame*240,0,240,240,b.x-120,b.y-225,240,240);c.restore();}
+ // Draw airborne gears in front of the body so the launch is visible.
+ for(const h of game.stagHazards){
+  if(h.kind!=='gear')continue;
+  c.save();
+  const frame=4+(Math.floor(h.age*10)+h.spin)%4;
+  c.translate(h.x,h.y);c.rotate(h.age*6);
+  c.drawImage(stagArt.attacks,frame*160,0,160,180,-46,-46,92,92);
+  c.restore();
+ }
  c.restore();
 }
 const replayPage=location.pathname.endsWith('/tests/stag.html');
