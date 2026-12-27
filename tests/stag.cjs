@@ -39,6 +39,38 @@ if(require.main===module){
   for(const g of [legacy,stag])step(g,h,diff(h,last),diff(last,h));
   assert.deepEqual(stag.player,legacy.player);assert.deepEqual(stag.nailBox(),legacy.nailBox());last=h;
  }
+ // A second isolated trace starts from identical earned resources and uses
+ // legal key transitions to exercise every spell plus Focus healing.
+ const abilityLegacy=new Encounter(),abilityStag=new PendulumEncounter();
+ for(const g of [abilityLegacy,abilityStag]){
+  g.reset('playing');g.nextAttack=g.updateBoss=g.resolveContact=()=>{};
+  g.boss.visible=false;g.player.hp=3;g.player.soul=132;
+ }
+ const abilityInput=t=>{
+  const ranges=[[0,4,'KeyA'],[70,74,'ArrowUp,KeyA'],[150,154,'ArrowDown,KeyA'],[320,490,'KeyA']];
+  const held=ranges.find(([a,b])=>t>=a&&t<b)?.[2]||'';
+  const start=ranges.find(([a])=>t===a)?.[2]||'';
+  const end=ranges.find(([,b])=>t===b)?.[2]||'';
+  return{held,pressed:start,released:end};
+ };
+ const abilityKinds=new Set(),abilityEvents=new Set();
+ for(let t=0;t<540;t++){
+  const input=abilityInput(t);
+  for(const g of [abilityLegacy,abilityStag])step(g,input.held,input.pressed,input.released);
+  for(const q of abilityStag.spells)abilityKinds.add(q.kind);
+  for(const e of abilityStag.events)abilityEvents.add(e.type);
+  assert.deepEqual(abilityStag.player,abilityLegacy.player);
+  assert.deepEqual(abilityStag.spells,abilityLegacy.spells);
+  assert.deepEqual(abilityStag.effects,abilityLegacy.effects);
+  assert.deepEqual(abilityStag.trails,abilityLegacy.trails);
+  assert.deepEqual(abilityStag.stats,abilityLegacy.stats);
+  assert.deepEqual(abilityStag.events,abilityLegacy.events);
+  assert.equal(abilityStag.seed,abilityLegacy.seed);
+ }
+ assert.deepEqual([...abilityKinds].sort(),['dark','shade','shriek']);
+ assert(abilityEvents.has('heal'));
+ const ability={ticks:540,kinds:[...abilityKinds].sort(),hp:abilityStag.player.hp,soul:abilityStag.player.soul,
+  heals:abilityStag.stats.heals,spells:abilityStag.stats.spells};
  const idle=[];
  for(const seed of [1,3471,3542148703])for(const x of [81.6,330,768,1454.4]){
   const g=new PendulumEncounter();g.start(seed);g.player.x=x;
@@ -54,5 +86,6 @@ if(require.main===module){
   const {mode,damage,hp,boss,ticks}=replay(seed,inputs.hitless.changes.map(([t,...a])=>[t>100?t+shift:t,...a]));
   runs.push({seed,shift,mode,damage,hp,boss,ticks});
  }
- console.log(JSON.stringify({playerTicks:1440,idle,runs},null,2));
+ console.log(JSON.stringify({playerTicks:1440,ability,idle,runs},null,2));
 }
+

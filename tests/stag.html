@@ -1,22 +1,25 @@
 <!doctype html><meta charset="utf-8"><title>Stag replay verification</title>
 <script src="stag-inputs.js"></script>
+<style>body.capture-frame #pause{display:none!important}</style>
 <body><script src="../inferno-ka.js"></script>
 <script>
 const byId=id=>document.getElementById(id);
+const query=new URLSearchParams(location.search);
+const captureTick=Number(query.get('captureTick'));
 const panel=document.createElement('section');
 panel.style='background:#101421;padding:8px;color:white;font:14px monospace;position:fixed;top:0;left:0;z-index:20';
 document.body.append(panel);
 const report=document.createElement('output');
-let cursor=0,run,startTime;
+let cursor=0,run,startTime,captured=false;
 for(const name of ['hitless','imperfect','idle']){
  const button=document.createElement('button');
  button.style='background:#164c50;padding:7px;margin-right:9px';
  button.textContent=name;
  button.onclick=()=>{
   if(!byId('loading').classList.contains('hidden')||byId('title').classList.contains('hidden'))return;
-  if(location.search!=='?stagSeed=3471'){location.search='?stagSeed=3471';return}
+  if(query.get('stagSeed')!=='3471'){query.set('stagSeed','3471');location.search=query;return}
   const select=byId('boss-select');select.value='pendulum-stag';select.dispatchEvent(new Event('change'));
-  cursor=0;run=name;startTime=performance.now();byId('start').click();
+  cursor=0;run=name;captured=false;document.body.classList.remove('capture-frame');startTime=performance.now();byId('start').click();
  };
  panel.append(button);
 }
@@ -28,6 +31,11 @@ window.addEventListener('encounter-tick',({detail:tick})=>{
    if(list)for(const code of list.split(','))byId('game').dispatchEvent(new KeyboardEvent(type,{code,bubbles:true,cancelable:true}));
   cursor++;
  }
+ if(captureTick===tick&&!captured){
+  captured=true;document.body.classList.add('capture-frame');
+  byId('game').dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',bubbles:true,cancelable:true}));
+  byId('game').dispatchEvent(new KeyboardEvent('keyup',{code:'Escape',bubbles:true,cancelable:true}));
+ }
 });
 function showState(){
  const s=JSON.parse(byId('game').dataset.state||'{}');
@@ -37,3 +45,4 @@ function showState(){
 }
 showState();
 </script>
+

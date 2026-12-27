@@ -1,5 +1,17 @@
 {
   "playerTicks": 1440,
+  "ability": {
+    "ticks": 540,
+    "kinds": [
+      "dark",
+      "shade",
+      "shriek"
+    ],
+    "hp": 4,
+    "soul": 0,
+    "heals": 1,
+    "spells": 2
+  },
   "idle": [
     {
       "seed": 1,
@@ -470,3 +482,4 @@
     }
   ]
 }
+
