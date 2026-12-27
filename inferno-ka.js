@@ -679,7 +679,7 @@ class Renderer{
   if(game.columns.length){c.save();c.globalAlpha=clamp(b.age/.3,0,1)*clamp((COLUMN_DURATION-b.age)/.15,0,1);const haze=c.createLinearGradient(0,0,0,210);haze.addColorStop(0,'#66091d');haze.addColorStop(.25,'rgba(112,9,29,.97)');haze.addColorStop(.65,'rgba(115,9,30,.55)');haze.addColorStop(1,'rgba(100,5,25,0)');c.fillStyle=haze;c.fillRect(0,0,1280,210);c.restore();}
   if(b.attack==='plunge'&&b.plungeWarning>0){const progress=1-b.plungeWarning/.5;for(let i=0;i<7;i++){const angle=i*Math.PI*2/7;this.effect('teleport',b.x+Math.cos(angle)*(35+progress*55),b.startY-65+Math.sin(angle)*45,220+progress*70,.65);}}
   if(game.superAnthony&&game.mode!=='title')this.debugAreas(game);
-  if(game.mode==='intro'||(game.mode==='paused'&&game.resumeMode==='intro')){const a=game.modeTime;for(let i=0;i<7;i++)this.effect('teleport',b.x+Math.sin(i*2.4)*90,b.y-60+Math.cos(i*2.4)*50,260,Math.max(0,1-a/.8)*.8);c.save();c.globalCompositeOperation='screen';this.effect('impact',b.x,b.y-80,260,Math.max(0,1-a/.45));c.restore();}
+  if(game.encounterId!=='pendulum-stag'&&(game.mode==='intro'||(game.mode==='paused'&&game.resumeMode==='intro'))){const a=game.modeTime;for(let i=0;i<7;i++)this.effect('teleport',b.x+Math.sin(i*2.4)*90,b.y-60+Math.cos(i*2.4)*50,260,Math.max(0,1-a/.8)*.8);c.save();c.globalCompositeOperation='screen';this.effect('impact',b.x,b.y-80,260,Math.max(0,1-a/.45));c.restore();}
   c.restore();c.restore();this.effect('candle',44+ox*2,602,132,.8);this.effect('candle',1236+ox*2,602,132,.8);
   if(this.flash>0){c.fillStyle=`rgba(245,222,218,${this.flash*.1})`;c.fillRect(0,0,1280,720);}
   if(game.mode!=='title')this.hud(game);
@@ -744,12 +744,12 @@ const STAG_BOSS_SVG=`<svg xmlns="http://www.w3.org/2000/svg" width="1440" height
  </symbol>
 </defs>
 <rect width="1440" height="240" fill="none"/>
-<g transform="translate(0)"><use href="#body"/><path d="M79 149L65 214M102 154L95 220M139 154L147 220M160 147L180 213" stroke="#9b6a31" stroke-width="11" stroke-linecap="round"/></g>
-<g transform="translate(240)"><use href="#body"/><path d="M79 149L49 201M102 154L110 218M139 154L127 218M160 147L194 198" stroke="#a87836" stroke-width="11" stroke-linecap="round"/><path d="M112 142L95 184" stroke="#f5d46a" stroke-width="6"/></g>
-<g transform="translate(480)"><use href="#body"/><path d="M79 149L42 184M102 154L80 207M139 154L160 207M160 147L204 179" stroke="#b47e39" stroke-width="11" stroke-linecap="round"/><path d="M112 142L74 166" stroke="#f9df80" stroke-width="6"/></g>
-<g transform="translate(720)"><use href="#body"/><path d="M79 149L67 218M102 154L111 211M139 154L132 210M160 147L177 218" stroke="#9b6a31" stroke-width="11" stroke-linecap="round"/><path d="M112 142L136 183" stroke="#fff0a2" stroke-width="6"/></g>
-<g transform="translate(960)"><use href="#body"/><path d="M79 149L100 203M102 154L71 190M139 154L173 193M160 147L146 211" stroke="#a87836" stroke-width="11" stroke-linecap="round"/><path d="M112 142L153 159" stroke="#fff0a2" stroke-width="6"/></g>
-<g transform="translate(1200)"><use href="#body"/><path d="M79 149L55 214M102 154L116 215M139 154L126 215M160 147L189 211" stroke="#b47e39" stroke-width="11" stroke-linecap="round"/><circle cx="112" cy="198" r="22" fill="none" stroke="#eaffff" stroke-width="4" filter="url(#glow)"/></g>
+<g transform="translate(0)"><use href="#body" width="240" height="240"/><path d="M79 149L65 214M102 154L95 220M139 154L147 220M160 147L180 213" stroke="#9b6a31" stroke-width="11" stroke-linecap="round"/></g>
+<g transform="translate(240)"><use href="#body" width="240" height="240"/><path d="M79 149L49 201M102 154L110 218M139 154L127 218M160 147L194 198" stroke="#a87836" stroke-width="11" stroke-linecap="round"/><path d="M112 142L95 184" stroke="#f5d46a" stroke-width="6"/></g>
+<g transform="translate(480)"><use href="#body" width="240" height="240"/><path d="M79 149L42 184M102 154L80 207M139 154L160 207M160 147L204 179" stroke="#b47e39" stroke-width="11" stroke-linecap="round"/><path d="M112 142L74 166" stroke="#f9df80" stroke-width="6"/></g>
+<g transform="translate(720)"><use href="#body" width="240" height="240"/><path d="M79 149L67 218M102 154L111 211M139 154L132 210M160 147L177 218" stroke="#9b6a31" stroke-width="11" stroke-linecap="round"/><path d="M112 142L136 183" stroke="#fff0a2" stroke-width="6"/></g>
+<g transform="translate(960)"><use href="#body" width="240" height="240"/><path d="M79 149L100 203M102 154L71 190M139 154L173 193M160 147L146 211" stroke="#a87836" stroke-width="11" stroke-linecap="round"/><path d="M112 142L153 159" stroke="#fff0a2" stroke-width="6"/></g>
+<g transform="translate(1200)"><use href="#body" width="240" height="240"/><path d="M79 149L55 214M102 154L116 215M139 154L126 215M160 147L189 211" stroke="#b47e39" stroke-width="11" stroke-linecap="round"/><circle cx="112" cy="198" r="22" fill="none" stroke="#eaffff" stroke-width="4" filter="url(#glow)"/></g>
 </svg>`;
 const STAG_ATTACK_SVG=`<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="180" viewBox="0 0 1920 180">
 <defs><filter id="g"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="gear"><stop stop-color="#fff8c5"/><stop offset=".45" stop-color="#d19a3a"/><stop offset="1" stop-color="#4b2a19"/></radialGradient></defs>
@@ -798,7 +798,7 @@ class PendulumEncounter extends Encounter{
   super.reset(mode);
   if(!this.encounterId)return;
   this.stagHazards=[];this.phase=1;this.phaseShown=false;this.attackIndex=0;
-  Object.assign(this.boss,{x:1040,y:WORLD.ground,hp:1200,maxHp:1200,attack:'idle',stage:'idle',visible:true,vulnerable:false,contact:false,serial:0,frame:0});
+  Object.assign(this.boss,{x:900,y:WORLD.ground,hp:1200,maxHp:1200,attack:'idle',stage:'idle',visible:true,vulnerable:false,contact:false,serial:0,frame:0});
  }
  start(){this.seed=crypto.getRandomValues(new Uint32Array(1))[0];this.reset('intro');this.boss.x=WORLD.width/2;this.boss.y=WORLD.ground;this.emit('start');}
  bossBox(){const b=this.boss;return{x:b.x-98,y:b.y-174,w:196,h:174};}
@@ -809,10 +809,10 @@ class PendulumEncounter extends Encounter{
  }
  beginStagAttack(kind){
   const b=this.boss,p=this.player;b.attack=kind;b.age=0;b.flags=new Set();b.serial++;b.stage='anticipation';b.visible=true;b.vulnerable=false;b.contact=false;b.frame=0;
-  if(kind==='pendulum'){b.x=p.x<WORLD.width/2?WORLD.right-220:WORLD.left+220;b.y=WORLD.ground;b.facing=p.x<b.x?-1:1;}
-  if(kind==='gear-moons'){b.x=p.x<WORLD.width/2?WORLD.right-190:WORLD.left+190;b.y=WORLD.ground;b.facing=p.x<b.x?-1:1;}
+  if(kind==='pendulum'){b.x=p.x<WORLD.width/2?1000:430;b.y=WORLD.ground;b.facing=p.x<b.x?-1:1;}
+  if(kind==='gear-moons'){b.x=p.x<WORLD.width/2?1020:410;b.y=WORLD.ground;b.facing=p.x<b.x?-1:1;}
   if(kind==='time-lanes'){b.x=WORLD.width/2;b.y=WORLD.ground;b.facing=p.x<b.x?-1:1;}
-  if(kind==='clock-bound'){b.x=p.x<WORLD.width/2?WORLD.right-170:WORLD.left+170;b.y=WORLD.ground;b.facing=b.x>p.x?-1:1;b.startX=b.x;b.targetX=b.facing>0?WORLD.right-160:WORLD.left+160;}
+  if(kind==='clock-bound'){b.x=p.x<WORLD.width/2?1040:400;b.y=WORLD.ground;b.facing=b.x>p.x?-1:1;b.startX=b.x;b.targetX=b.facing>0?1040:400;}
   if(kind==='phase'){b.x=WORLD.width/2;b.y=WORLD.ground;b.stage='phase-change';}
   this.emit('attack',{attack:kind});
  }
@@ -887,7 +887,7 @@ const BOSS_ROSTER={
 };
 const hide=id=>$(id).classList.add('hidden'),show=id=>$(id).classList.remove('hidden');
 function clearKeys(){held.clear();pressed.clear();released.clear();}
-function setEncounter(id){const stag=id==='pendulum-stag';if(stag!== (game instanceof PendulumEncounter))game=stag?new PendulumEncounter():new Encounter();game.reset('title');if(renderer&&stagArt){renderer.assets.arena=stag?stagArt.arena:legacyArena;renderer.backgroundCache=null;renderer.cameraX=undefined;}}
+function setEncounter(id){const stag=id==='pendulum-stag';if(stag!== (game instanceof PendulumEncounter))game=stag?new PendulumEncounter():new Encounter();game.reset('title');if(renderer&&stagArt){renderer.assets.arena=stag?stagArt.arena:legacyArena;renderer.backgroundCache=null;renderer.cameraX=undefined;canvas.style.filter=stag?'none':'';}}
 function selectBoss(){const id=$('boss-select').value,ready=id==='legacy'||id==='pendulum-stag';if(ready)setEncounter(id);$('boss-summary').textContent=BOSS_ROSTER[id]+(ready?'':' Planned encounter — implementation and verification pending.');$('start').disabled=!ready;$('start').innerHTML=ready?'ENTER THE FIGHT <span>→</span>':'IN DEVELOPMENT';}
 function start(){const id=$('boss-select').value;if(!['legacy','pendulum-stag'].includes(id)){selectBoss();return;}setEncounter(id);clearKeys();game.pufferPractice=id==='legacy'&&$('puffer-practice').checked;game.superAnthony=$('super-anthony').checked;hide('title');hide('result');hide('pause');show('pause-button');game.start();canvas.focus();$('announcement').textContent=id==='pendulum-stag'?'THE PENDULUM STAG — CLOCKWORK AWAKENS':'';$('tip').textContent=id==='pendulum-stag'?'Read the chest weight, cross beneath the high arc, and move before the clock lane stamps.':'Strike to gather SOUL. Find a quiet moment, then hold A to heal. Tap A for Shade Soul; Up + tap A for Abyss Shriek.';}
 function title(){clearKeys();hide('result');hide('pause');hide('pause-button');show('title');game.reset('title');$('start').focus();}
