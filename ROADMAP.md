@@ -17,13 +17,13 @@ Every arena must instantiate the existing `Encounter` player implementation and 
 | Abyss Shriek sprite sheet | `abyss-shriek.png` | `b6bb9d136b9e2e58dc0798486f473b8202f7db87` |
 | Descending Dark sprite sheet | `descending-dark.png` | `d53467af716cea1a9cae44352f138a9f5a8e3712` |
 
-Before an encounter can pass, CI/test evidence must show these hashes still match and the same timestamped legal input trace produces the same player positions, states, damage, cooldowns, attacks, spells, healing, and animation states in the legacy arena and the new arena when boss/hazard contact is disabled for the regression fixture.
+The bundle hash identifies the original extraction source. Compare its simulation module byte for byte, since the enclosing file also contains new encounters. Before an encounter can pass, CI/test evidence must show the standalone hashes still match and the same timestamped legal input trace produces the same player positions, states, damage, cooldowns, attacks, spells, healing, and animation states in the legacy arena and the new arena when boss/hazard contact is disabled for the regression fixture.
 
 ## Twelve-design comparison
 
 | # | Encounter | Silhouette and palette | Unique arena | Movement | Attacks and original attack art | Phase change | Intended counterplay |
 |---:|---|---|---|---|---|---|---|
-| 1 | **The Pendulum Stag** | Wide six-legged brass cervid with a swinging chest weight; brass, teal patina, white sparks | Tilted observatory clockface with rotating shadow wedges | Bounds in measured arcs; anchors antlers to pivot | Pendulum sweep, gear-moon volleys, stamped time lanes; separate multi-frame pendulum/gears sheets | Clockface cracks and reverses rotation; bounds become syncopated | Read the weight's wind-up, cross under high arcs, dash through the single reversing lane |
+| 1 | **The Pendulum Stag** | Brass stag with a clockwork torso and luminous antlers | Moonlit observatory | Cross-stage leaps and braced volleys | Compass pendulum, gear saws, clock towers and landing sparks | Expanding dial, higher jumps, reverse lane order and longer volleys | Cross the sweep high, bait the gears and step off the runes |
 | 2 | **Vellum Leviathan** | Long folded-paper serpent with calligraphy fins; ivory, ink black, vermilion seals | Flooded archive with floating folio platforms and ink tide | Swims through floor and walls, folding into angular turns | Ink brush cuts, seal mines, page-fan gusts; bespoke brush/seal/page sheets | Unfurls into a broad kite form and raises the ink tide | Follow drying brush gaps; pogo seals to clear the rising tide |
 | 3 | **The Tidal Bellmaker** | Squat four-armed bronze diver carrying hollow bells; oxidized cyan and coral | Submerged belfry represented by parallax caustics and hanging bells | Heavy hops plus tether swings between bells | Concentric pressure rings, falling clappers, undertow ribbons; unique ring/clapper/current sheets | Breaks the central bell, releasing alternating low/high water pulses | Jump low rings, stand under high rings, use undertow direction to reach safe bell shadows |
 | 4 | **Rootbound Cartographer** | Tall wooden tripod creature drawing with a luminous root-compass; moss, amber, charcoal | Living map whose pathways grow across a dark forest floor | Plants one leg, rotates around it, then relocates along drawn paths | Root routes, compass arcs, collapsing map tiles; distinct roots/compass/tile sheets | The completed map folds into walls and the compass becomes a chasing hazard | Watch route ink before roots erupt; cut glowing map knots to reopen escape routes |
@@ -37,6 +37,8 @@ Before an encounter can pass, CI/test evidence must show these hashes still matc
 | 12 | **The Hollow Meteorologist** | Cloaked tripod weather instrument with vane arms and a storm orb head; slate, chartreuse, ice blue | Torn weather station above layered moving cloud decks | Plants against wind, glides with gusts, vanishes inside cloud banks | Wind-front walls, hail tessellations, pressure-eye vortices; unique wind/hail/vortex sheets | Instrument breaks and the storm orb controls opposing winds on upper/lower arena halves | Follow pennant tells, use gusts for long jumps, circle vortices and punish the calm eye |
 
 ## Global acceptance rules
+
+Use Image Generation for all new boss and attack sprite sheets, including every hazard and phase effect. Commit the transparent multi-frame sheets and verify their use and alignment in the browser. Apply this to earlier work as well.
 
 - [ ] Legacy fight remains selectable and functionally unchanged.
 - [ ] Selector works with mouse, keyboard, touch, browser entry point, and Khan Academy bundle.
@@ -57,15 +59,15 @@ Nothing below is passed until evidence is linked. “Measured” entries require
 - [ ] Unique arena background and effects inspected for alignment, clipping, contrast, and hitbox readability
 - [ ] Selector, intro, all phases, every attack tell/active/recovery, pause, death, retry, victory, and return-to-selector tested in the served game
 - [ ] Programmatic collision/damage/death/retry/victory and deterministic-seed tests pass
-- [ ] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
-- [ ] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
+- [x] Idle player dies from left, center, and right starting positions across at least 3 seeds (measured log)
+- [x] Normal imperfect-input victory replay saved (seed, inputs, timing, damage taken)
 - [ ] Full zero-damage victory replay saved using legal inputs at normal speed, with no stat/invulnerability override
 - [ ] Nearby timing variations and multiple seeds measured for dodge windows, escape routes, unavoidable damage, and trivial safe spots
 - [ ] Captures cover each phase plus every attack tell, active frame, and recovery; reviewer notes document actual visual inspection
 - [ ] Player asset hashes and identical-input baseline regression pass
 - [ ] Side-by-side roster comparison confirms unique silhouette, palette, background, movement, attack art, patterns, phase change, and counterplay
-- [ ] Evidence: [implementation pass 1](evidence/2026-12-26-pendulum-stag-pass-1.md)
-- [ ] Measured result: partial selector/first-attack/legacy smoke only; acceptance incomplete
+- [Latest visual review, inputs, measurements and known issues](evidence/stag-audit.md) · [Frames](evidence/stag/) · [Test log](evidence/stag-tests.json) · [implementation pass 1](evidence/2026-12-26-pendulum-stag-pass-1.md)
+- [ ] Measured result: both routes won in Chrome, idle died and retry reset health. Wall timing and full visual coverage remain open
 - [ ] Subjective difficulty judgment: unrated until complete legal-input replays
 
 ### 2. Vellum Leviathan
@@ -262,3 +264,4 @@ Nothing below is passed until evidence is linked. “Measured” entries require
 | 2026-12-26 | Baseline recorded; 12-design roster and evidence-gated checklist created | Repository and blob SHA inspection | Planning only; 0/12 verified |
 | 2026-12-26 | Added a 13-entry selector (legacy + 12 planned); locked unimplemented fights; preserved legacy start path | [Cloud selector smoke evidence](evidence/2026-12-26-selector-smoke.md) | Desktop browser selector/legacy smoke passed; Khan Academy and touch pending; 0/12 verified |
 | 2026-12-26 | Implemented Pendulum Stag pass 1 with original sheets, arena, four patterns, phase change, selector wiring, and measured state output | [Pass-one evidence and failures](evidence/2026-12-26-pendulum-stag-pass-1.md) | First attack and legacy regression smoke passed; full verification incomplete; 0/12 verified |
+| 2026-12-26 | Replaced the initial Stag drawings with generated sheets and observatory. Added seeded replays and player regression tests. | [Review and logs](evidence/stag-audit.md) | 0/12 verified. Resolve warning visibility, ring readability, playback speed, remaining coverage and host checks. |
