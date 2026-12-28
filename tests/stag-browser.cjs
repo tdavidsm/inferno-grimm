@@ -35,7 +35,10 @@ async function runReplay(browser,name,expected){
 }
 
 (async()=>{
-  const browser=await chromium.launch({headless:true});
+  const browser=await chromium.launch({
+    headless:true,
+    ...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),
+  });
   try{
     const hitless=await runReplay(browser,'hitless',{tick:2215,hp:5,damage:0});
     await hitless.page.getByRole('button',{name:/BATTLE AGAIN/}).click();
@@ -46,6 +49,9 @@ async function runReplay(browser,name,expected){
     const retry=await hitless.page.locator('#game').evaluate(el=>JSON.parse(el.dataset.state));
     await hitless.page.locator('#game').press('Escape');
     await hitless.page.close();
+
+    const hitlessSeed1=await runReplay(browser,'hitlessSeed1',{tick:2215,hp:5,damage:0});
+    await hitlessSeed1.page.close();
 
     const imperfect=await runReplay(browser,'imperfect',{tick:2263,hp:3,damage:2});
     await imperfect.page.getByRole('button',{name:'Return to title',exact:true}).click();
@@ -63,6 +69,7 @@ async function runReplay(browser,name,expected){
       wallSeconds:+r.elapsed.toFixed(3),simulatedSeconds:+r.simulatedSeconds.toFixed(3),
       cadence:+r.cadence.toFixed(4),status:r.status,shot:r.shot,errors:r.errors});
     console.log(JSON.stringify({browser:'Chromium',speed:'normal wall-clock cadence',hitless:compact(hitless),
+      hitlessSeed1:compact(hitlessSeed1),
       imperfect:compact(imperfect),retry:{mode:retry.mode,tick:retry.tick,hp:retry.hp,bossHp:retry.bossHp},
       legacy},null,2));
   }finally{await browser.close()}
