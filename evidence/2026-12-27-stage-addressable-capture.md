@@ -123,6 +123,21 @@ Measured wall times were approximately 184.5 seconds to tell, 228.2 seconds to t
 
 This completes retained tell/full-active/recovery visual review for phase-two `gear-moons` only. It does not complete the Pendulum Stag encounter checklist.
 
+
+## Phase-two pendulum visual review
+
+Commit [01e5c05](https://github.com/tdavidsm/inferno-grimm/commit/01e5c05bf389427129ff70617422e4c1316fb5f9) was served in cloud Chrome using the deterministic legal seed-3471 `coverage` replay. No source, sheet, player, timing, collision, damage or stat changes were made.
+
+- [Accepted tell](stag/stag-phase2-pendulum-tell-tick-2038.jpg): tick 2038, three masks, two prior damage taken, 600 boss HP. The generated multi-frame compass weight is fully inside the arena and connected to the braced Stag. Its brass/teal silhouette is distinct from the supplied Knight and dark observatory. The dashed ellipse is a supplemental path guide; it does not replace the generated animated hazard, create collision, or change timing.
+- [Accepted active](stag/stag-phase2-pendulum-active-tick-2270.jpg): tick 2270, three masks, two prior damage taken, 600 boss HP. The generated weight is at the right-hand swing boundary near the Knight, with its rendered center aligned to the simulated hazard and all artwork unclipped. The route retains three masks, so this boundary records a legal dodge rather than invulnerability or injected state.
+- [Accepted recovery](stag/stag-phase2-pendulum-recovery-tick-2329.jpg): exact tick 2329, three masks, two prior damage taken, 600 boss HP. The pendulum weight, chain and path guide have all cleared. The Stag returns to its neutral generated silhouette and the unchanged Knight has a wide visible escape route. No stale artwork implies a live hitbox.
+
+Player health and damage remain unchanged across all three boundaries; the only recorded damage occurred earlier during the phase-two gear volley. The existing exact inside/outside pendulum boundary probe remains the programmatic collision evidence.
+
+Measured wall times were approximately 234.1 seconds to tell, 272.4 seconds to the retained active frame, and 258.8 seconds to recovery. Hosted playback remains throttled, so these captures do **not** establish normal-speed timing. One deterministic route without pendulum damage does not establish nearby timing tolerance, multi-seed fairness, or absence of safe spots. Browser logs contained no game-page errors; only cloud-extension metadata errors were present.
+
+This completes retained tell/active/recovery visual review for phase-two `pendulum` only. Pendulum Stag still requires the phase-change visual set and the remaining full encounter acceptance work.
+
 ## Status
 
 This is capture infrastructure, not encounter acceptance. No visual checklist item is newly passed until each resulting frame is retained and visually reviewed. Pendulum Stag and the roster remain **0/12 verified**.
