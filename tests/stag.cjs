@@ -92,6 +92,9 @@ if(require.main===module){
   assert.equal(outside,0,`${kind} must not damage at its documented outside boundary`);
   collision[kind]={inside,outside};
  }
+ const victoryCleanup=new PendulumEncounter();victoryCleanup.reset('playing');
+ victoryCleanup.stagHazards=[{kind:'gear'},{kind:'phase-ring'}];victoryCleanup.boss.hp=0;victoryCleanup.checkVictory();
+ assert.equal(victoryCleanup.mode,'victory');assert.equal(victoryCleanup.stagHazards.length,0);
  const idle=[];
  for(const seed of [1,3471,3542148703])for(const x of [81.6,330,768,1454.4]){
   const g=new PendulumEncounter();g.start(seed);g.player.x=x;

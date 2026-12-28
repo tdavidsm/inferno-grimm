@@ -318,7 +318,7 @@ class Encounter{
  pogo(){const p=this.player;p.vy=-560;p.airDash=false;p.airJump=false;p.dashCooldown=0;p.grounded=false;}
  checkVictory(){
   const b=this.boss,p=this.player;
-  if(b.hp<=0&&this.mode==='playing'){this.mode='victory';this.modeTime=0;b.flags=new Set();b.contact=false;b.vulnerable=false;b.defeatStartY=b.y;this.hitstop=0;this.columns=[];this.blasts=[];p.invuln=10;this.emit('victory');}
+  if(b.hp<=0&&this.mode==='playing'){this.mode='victory';this.modeTime=0;b.flags=new Set();b.contact=false;b.vulnerable=false;b.defeatStartY=b.y;this.hitstop=0;this.columns=[];this.blasts=[];if(this.stagHazards)this.stagHazards=[];p.invuln=10;this.emit('victory');}
  }
  updateSpells(dt){
   const b=this.boss,box=this.bossBox();
