@@ -44,3 +44,10 @@ The 25 failing one-tick pulse variants usually leave only 80 boss HP (some 100 o
 ## Status
 
 The variation harness is now valid and reproducible, but no fairness checklist item is marked passed. Pendulum Stag and the roster remain **0/12 verified**.
+
+
+## Subsequent independent route
+
+A later increment added an independently searched legal seed-1 route rather than reusing the seed-3471 input sequence. The two routes each contain 154 transitions but differ in 113 rows. Both now pass programmatic and actual cloud-browser zero-damage victory checks. See [the seed-one browser evidence](2026-12-28-seed-one-hitless-route.md).
+
+This removes the missing-seed-1-route blocker identified above, but it does not retroactively pass normal-speed or the remaining timing-variation fairness requirements.

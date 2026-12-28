@@ -103,8 +103,10 @@ if(require.main===module){
   idle.push({seed,x,ticks:t,mode:g.mode,hits});
   assert.equal(g.mode,'dead');g.start(seed);assert.equal(g.player.hp,5);assert.equal(g.boss.hp,1200);assert.equal(g.stagHazards.length,0);
  }
- const inputs=JSON.parse(fs.readFileSync('tests/stag-inputs.js','utf8').split('=')[1].split(';')[0]);
- for(const {seed,changes,result} of Object.values(inputs))assert.deepEqual(replay(seed,changes),result);
+ const inputs=JSON.parse(fs.readFileSync('tests/stag-inputs.js','utf8').split('=')[1].split(';')[0]),replays={};
+ for(const [name,{seed,changes,result}] of Object.entries(inputs)){
+  const actual=replay(seed,changes);assert.deepEqual(actual,result);replays[name]=actual;
+ }
  function assertStrictTimes(changes,label){
   for(let i=1;i<changes.length;i++)assert(changes[i][0]>changes[i-1][0],
    `${label} must preserve strictly increasing input timestamps at row ${i}`);
@@ -136,7 +138,7 @@ if(require.main===module){
   const {mode,damage,hp,boss,ticks}=replay(seed,shiftPulse(inputs.hitless.changes,index,shift));
   pulseRuns.push({seed,index,at,shift,mode,damage,hp,boss,ticks});
  }
- console.log(JSON.stringify({playerTicks:1440,ability,collision,idle,
+ console.log(JSON.stringify({playerTicks:1440,ability,collision,idle,replays,
   timing:{cutoff:240,shifts,suffixRuns,pulseIndexes,pulseRuns}},null,2));
 }
 

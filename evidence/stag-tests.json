@@ -308,6 +308,167 @@
       ]
     }
   ],
+  "replays": {
+    "hitless": {
+      "seed": 3471,
+      "mode": "won",
+      "ticks": 2215,
+      "hp": 5,
+      "boss": 0,
+      "damage": 0,
+      "hits": [],
+      "stages": [
+        "1/pendulum/anticipation",
+        "1/pendulum/tell",
+        "1/pendulum/active",
+        "1/pendulum/recovery",
+        "1/stag-recovery/recovery",
+        "1/gear-moons/anticipation",
+        "1/gear-moons/tell",
+        "1/gear-moons/active",
+        "1/gear-moons/recovery",
+        "2/phase/phase-change",
+        "2/phase/phase-tell",
+        "2/phase/phase-active",
+        "2/phase/recovery",
+        "2/stag-recovery/recovery",
+        "2/clock-bound/anticipation",
+        "2/clock-bound/tell",
+        "2/clock-bound/active",
+        "2/clock-bound/recovery",
+        "2/gear-moons/anticipation",
+        "2/gear-moons/tell",
+        "2/gear-moons/active"
+      ]
+    },
+    "imperfect": {
+      "seed": 3471,
+      "mode": "won",
+      "ticks": 2263,
+      "hp": 3,
+      "boss": 0,
+      "damage": 2,
+      "hits": [
+        [
+          150,
+          "pendulum",
+          3
+        ]
+      ],
+      "stages": [
+        "1/pendulum/anticipation",
+        "1/pendulum/tell",
+        "1/pendulum/active",
+        "1/pendulum/recovery",
+        "1/stag-recovery/recovery",
+        "1/gear-moons/anticipation",
+        "1/gear-moons/tell",
+        "1/gear-moons/active",
+        "1/gear-moons/recovery",
+        "2/phase/phase-change",
+        "2/phase/phase-tell",
+        "2/phase/phase-active",
+        "2/phase/recovery",
+        "2/stag-recovery/recovery",
+        "2/clock-bound/anticipation",
+        "2/clock-bound/tell",
+        "2/clock-bound/active",
+        "2/clock-bound/recovery",
+        "2/gear-moons/anticipation",
+        "2/gear-moons/tell",
+        "2/gear-moons/active"
+      ]
+    },
+    "coverage": {
+      "seed": 3471,
+      "mode": "dead",
+      "ticks": 3368,
+      "hp": 0,
+      "boss": 600,
+      "damage": 6,
+      "hits": [
+        [
+          1827,
+          "gear-moons",
+          3
+        ],
+        [
+          2536,
+          "time-lanes",
+          1
+        ],
+        [
+          3094,
+          "clock-bound",
+          0
+        ]
+      ],
+      "stages": [
+        "1/pendulum/anticipation",
+        "1/pendulum/tell",
+        "1/pendulum/active",
+        "1/pendulum/recovery",
+        "1/stag-recovery/recovery",
+        "1/gear-moons/anticipation",
+        "1/gear-moons/tell",
+        "1/gear-moons/active",
+        "1/gear-moons/recovery",
+        "2/phase/phase-change",
+        "2/phase/phase-tell",
+        "2/phase/phase-active",
+        "2/phase/recovery",
+        "2/stag-recovery/recovery",
+        "2/clock-bound/anticipation",
+        "2/clock-bound/tell",
+        "2/clock-bound/active",
+        "2/clock-bound/recovery",
+        "2/gear-moons/anticipation",
+        "2/gear-moons/tell",
+        "2/gear-moons/active",
+        "2/gear-moons/recovery",
+        "2/pendulum/anticipation",
+        "2/pendulum/tell",
+        "2/pendulum/active",
+        "2/pendulum/recovery",
+        "2/time-lanes/anticipation",
+        "2/time-lanes/tell",
+        "2/time-lanes/active",
+        "2/time-lanes/recovery"
+      ]
+    },
+    "hitlessSeed1": {
+      "seed": 1,
+      "mode": "won",
+      "ticks": 2215,
+      "hp": 5,
+      "boss": 0,
+      "damage": 0,
+      "hits": [],
+      "stages": [
+        "1/pendulum/anticipation",
+        "1/pendulum/tell",
+        "1/pendulum/active",
+        "1/pendulum/recovery",
+        "1/stag-recovery/recovery",
+        "1/gear-moons/anticipation",
+        "1/gear-moons/tell",
+        "1/gear-moons/active",
+        "1/gear-moons/recovery",
+        "2/phase/phase-change",
+        "2/phase/phase-tell",
+        "2/phase/phase-active",
+        "2/phase/recovery",
+        "2/stag-recovery/recovery",
+        "2/clock-bound/anticipation",
+        "2/clock-bound/tell",
+        "2/clock-bound/active",
+        "2/clock-bound/recovery",
+        "2/gear-moons/anticipation",
+        "2/gear-moons/tell",
+        "2/gear-moons/active"
+      ]
+    }
+  },
   "timing": {
     "cutoff": 240,
     "shifts": [
