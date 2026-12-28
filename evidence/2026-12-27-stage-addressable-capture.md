@@ -109,6 +109,20 @@ Measured wall times were approximately 213.4 seconds to the accepted tell, 226.2
 
 Together these frames complete retained visual review of phase-two `clock-bound` tell/active/recovery only. Pendulum Stag remains unverified until every remaining phase/attack, collision flow, legal normal-speed imperfect and zero-damage victory, retry/death/victory/selector flow, multi-seed timing variation and platform regression passes.
 
+
+## Phase-two gear-moons full-volley visual review
+
+Commit [26454f4](https://github.com/tdavidsm/inferno-grimm/commit/26454f49621104d457f16cf51d769083fb572a35) was served in cloud Chrome with the deterministic legal seed-3471 `coverage` replay. No source, sprite, player, timing, collision, damage or stat changes were made in this increment.
+
+- [Accepted tell](stag/stag-phase2-gear-moons-tell-tick-1570.jpg): tick 1570, five masks, zero damage, 600 boss HP. The animated generated gear preview is fully visible above the antlers, separated from the Knight and Stag silhouettes, and contrasts clearly against the observatory. It remains close to the braced boss before launch and does not imply a live collision.
+- [Rejected early active](stag/stag-phase2-gear-moons-active-tick-1768.jpg): tick 1768, five masks, zero damage, 600 boss HP. The generated gears are aligned, unclipped and readable, but only three projectiles have launched. This frame was rejected because it does not demonstrate the phase-two six-gear pattern.
+- [Accepted full active](stag/stag-phase2-gear-moons-full-active-tick-1889.jpg): exact tick 1889, three masks, two damage taken, 600 boss HP. All six generated gears are visible: two briefly overlap on the far-left converging trajectory while four remain individually separated. Every center is inside the arena, brass teeth and teal hubs retain contrast, and no artwork is clipped. One gear overlaps the Knight and corresponds to the replay's measured tick-1827 two-mask hit; this is recorded damage, not a hitless claim.
+- [Accepted recovery](stag/stag-phase2-gear-moons-recovery-tick-1926.jpg): tick 1926, three masks, two damage taken, 600 boss HP. All six projectile sprites and collision cues have cleared. The Stag returns to its neutral generated silhouette, the supplied Knight remains visually consistent, and the arena floor and health UI are unobstructed.
+
+Measured wall times were approximately 184.5 seconds to tell, 228.2 seconds to the exact full-volley tick, and 227.9 seconds to recovery. Hosted playback remains throttled, so these frames do **not** establish normal-speed timing. The accepted active route takes damage and only one seed is reviewed, so hitless counterplay, nearby timing variation, multi-seed fairness and safe-spot analysis remain open. Browser logs contained no game-page errors; only cloud-extension metadata errors were present.
+
+This completes retained tell/full-active/recovery visual review for phase-two `gear-moons` only. It does not complete the Pendulum Stag encounter checklist.
+
 ## Status
 
 This is capture infrastructure, not encounter acceptance. No visual checklist item is newly passed until each resulting frame is retained and visually reviewed. Pendulum Stag and the roster remain **0/12 verified**.
