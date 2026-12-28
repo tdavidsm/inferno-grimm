@@ -897,6 +897,14 @@ function drawPendulum(renderer,game){
    effect(2,1,b.x+b.facing*126,b.y-112,92,142);
    c.restore();
   }
+  if(leap&&b.stage==='tell'){
+   // Preview the generated landing-impact row at the committed destination.
+   // This is visual-only: the leap's movement, contact window and damage are
+   // still controlled entirely by the unchanged clock-bound simulation.
+   c.save();c.globalAlpha=.30+.18*Math.sin(b.age*18);
+   effect(3,Math.floor(b.age*12)%4,b.targetX,floor,172,76);
+   c.restore();
+  }
   if(leap&&b.age>=1.55&&b.age<2.03)effect(3,Math.floor((b.age-1.55)/.12),b.x,floor,225,100);
  }
  for(const h of game.stagHazards){
