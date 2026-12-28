@@ -92,6 +92,23 @@ Measured wall times were approximately 233.5 seconds to tick 2420, 221.0 seconds
 
 This completes retained visual review of phase-two `time-lanes` tell/active/recovery only. Remaining Pendulum Stag work includes other phase-two attack visual boundaries, legal normal-speed victory evidence, hitless replay validation in the actual browser, nearby timing/seed fairness trials, and the full encounter acceptance matrix.
 
+
+## Phase-two clock-bound failure, generated-cue fix and visual review
+
+The legal seed-3471 `coverage` replay was first served at `2/clock-bound/tell` from commit [d8cd8d6](https://github.com/tdavidsm/inferno-grimm/commit/d8cd8d632fba765b13a9528bccd6f5d91b53196a). [The tick-1254 frame](stag/stag-phase2-clock-bound-tell-failed-tick-1254.jpg) failed review: the crouched Stag displayed no attack-specific art and was visually indistinguishable from other wind-ups.
+
+Commit [aa65351](https://github.com/tdavidsm/inferno-grimm/commit/aa653513a993abdcd0cebc9bf459e47435140abb) added a visual-only preview from the already image-generated landing-impact row at the committed destination. [The first tick-1257 retest](stag/stag-phase2-clock-bound-tell-small-failed-tick-1257.jpg) was also rejected because the flare was too small and faint at gameplay scale. Commit [bc48690](https://github.com/tdavidsm/inferno-grimm/commit/bc486909bf319591a7daad532e54165f2025fdbb) enlarges and brightens that same generated frame. It does not add procedural art, change the sheet, alter the Stag's simulation, or touch player source/assets. Direct source comparison confirms the `PendulumEncounter` simulation class and all code before it—including the shared Knight implementation and embedded player payload—are byte-identical to the pre-fix commit.
+
+The final commit was served in cloud Chrome and the same legal replay was paused at all three semantic boundaries:
+
+- [Accepted tell](stag/stag-phase2-clock-bound-tell-final-tick-1255.jpg): tick 1255, five masks, zero damage, 600 boss HP. The generated teal landing flare is visible across the arena at the committed destination while the Stag crouches on the opposite side. It is distinct from the Knight, fully inside the floor bounds, and communicates travel direction without drawing a procedural trajectory or changing collision.
+- [Accepted active](stag/stag-phase2-clock-bound-active-tick-1332.jpg): tick 1332, five masks, zero damage, 600 boss HP. The generated long-leap boss pose is fully visible and aligned with the simulated contact body. The Knight overlaps the leading legs during an ordinary legal Shade Dash and takes no damage, demonstrating a real input counter at this boundary rather than invulnerability or state injection. Neither silhouette is clipped.
+- [Accepted recovery](stag/stag-phase2-clock-bound-recovery-tick-1440.jpg): tick 1440, five masks, zero damage, 600 boss HP. The Stag has landed at the previewed destination, the generated impact remains contained beneath its hooves, and the Knight has a large visible escape route. The boss is back in its neutral silhouette and no cross-arena body collision remains.
+
+Measured wall times were approximately 213.4 seconds to the accepted tell, 226.2 seconds to active, and 240.8 seconds to recovery. This host remains throttled and these captures do **not** establish normal-speed timing. They also cover one deterministic seed and boundary timing only, so nearby variations, multiple seeds and fairness remain open. Browser logs contained no game-page errors; the only messages were cloud-extension metadata errors.
+
+Together these frames complete retained visual review of phase-two `clock-bound` tell/active/recovery only. Pendulum Stag remains unverified until every remaining phase/attack, collision flow, legal normal-speed imperfect and zero-damage victory, retry/death/victory/selector flow, multi-seed timing variation and platform regression passes.
+
 ## Status
 
 This is capture infrastructure, not encounter acceptance. No visual checklist item is newly passed until each resulting frame is retained and visually reviewed. Pendulum Stag and the roster remain **0/12 verified**.
