@@ -24,11 +24,7 @@ Browser logs contained no game-page exception. Cloud-extension metadata messages
 - all 12 idle cases die across three seeds and four starting positions;
 - nominal seed-3471 and seed-3542148703 routes win hitless at tick 2215.
 
-The existing nearby global timing-shift matrix was rechecked. For seed 3471, only shifts 0 and +1 win; shifts -5, -2, -1, +2 and +5 die. For seed 3542148703, only shift 0 wins. Seed 1 dies for every tested shift.
-
-**Measured conclusion:** the route is reproducible at its recorded inputs, but the current variation matrix does not pass fairness robustness.
-
-**Subjective judgment:** a one-tick-wide success boundary is too brittle to count as demanding-but-readable counterplay without more representative per-action variation trials and, likely, tuning. This is not marked passed.
+The original timing-shift matrix was later found to be invalid at its tick-100 cutoff: the -5 case moved the tick-101 row onto the existing tick-96 row, violating the replay runner’s strictly ordered one-row-per-tick contract. [The corrected audit](2026-12-28-timing-variation-audit.md) replaces it with asserted order-preserving suffix shifts and individual legal input-pulse shifts. Its retained measurements supersede the earlier brittleness counts; fairness remains open.
 
 ## Normal-speed gate and blocker
 

@@ -102,11 +102,39 @@ if(require.main===module){
  }
  const inputs=JSON.parse(fs.readFileSync('tests/stag-inputs.js','utf8').split('=')[1].split(';')[0]);
  for(const {seed,changes,result} of Object.values(inputs))assert.deepEqual(replay(seed,changes),result);
- const runs=[];
- for(const seed of [1,3471,3542148703])for(const shift of [-5,-2,-1,0,1,2,5]){
-  const {mode,damage,hp,boss,ticks}=replay(seed,inputs.hitless.changes.map(([t,...a])=>[t>100?t+shift:t,...a]));
-  runs.push({seed,shift,mode,damage,hp,boss,ticks});
+ function assertStrictTimes(changes,label){
+  for(let i=1;i<changes.length;i++)assert(changes[i][0]>changes[i-1][0],
+   `${label} must preserve strictly increasing input timestamps at row ${i}`);
+  return changes;
  }
- console.log(JSON.stringify({playerTicks:1440,ability,collision,idle,runs},null,2));
+ function shiftSuffix(changes,shift,cutoff=240){
+  return assertStrictTimes(changes.map(([t,...rest])=>[t>=cutoff?t+shift:t,...rest]),
+   `suffix shift ${shift}`);
+ }
+ function shiftPulse(changes,index,shift){
+  return assertStrictTimes(changes.map((row,i)=>{
+   const [t,...rest]=row;return i===index||i===index+1?[t+shift,...rest]:row.slice();
+  }),`pulse ${index} shift ${shift}`);
+ }
+ const seeds=[1,3471,3542148703],shifts=[-5,-2,-1,0,1,2,5],suffixRuns=[];
+ for(const seed of seeds)for(const shift of shifts){
+  const {mode,damage,hp,boss,ticks}=replay(seed,shiftSuffix(inputs.hitless.changes,shift));
+  suffixRuns.push({seed,shift,mode,damage,hp,boss,ticks});
+ }
+ const pulseIndexes=inputs.hitless.changes.map((row,index)=>({row,index}))
+  .filter(({row,index})=>row[0]>=240&&row[2]&&index+1<inputs.hitless.changes.length&&
+   inputs.hitless.changes[index+1][0]-row[0]<=8&&
+   inputs.hitless.changes[index-1][0]<row[0]-1&&
+   inputs.hitless.changes[index+2]?.[0]>inputs.hitless.changes[index+1][0]+1)
+  .map(({index})=>index);
+ const pulseRuns=[];
+ for(const seed of seeds)for(const index of pulseIndexes)for(const shift of [-1,1]){
+  const at=inputs.hitless.changes[index][0];
+  const {mode,damage,hp,boss,ticks}=replay(seed,shiftPulse(inputs.hitless.changes,index,shift));
+  pulseRuns.push({seed,index,at,shift,mode,damage,hp,boss,ticks});
+ }
+ console.log(JSON.stringify({playerTicks:1440,ability,collision,idle,
+  timing:{cutoff:240,shifts,suffixRuns,pulseIndexes,pulseRuns}},null,2));
 }
+
 
