@@ -138,6 +138,21 @@ Measured wall times were approximately 234.1 seconds to tell, 272.4 seconds to t
 
 This completes retained tell/active/recovery visual review for phase-two `pendulum` only. Pendulum Stag still requires the phase-change visual set and the remaining full encounter acceptance work.
 
+
+## Phase-change visual review
+
+Commit [c22b42b](https://github.com/tdavidsm/inferno-grimm/commit/c22b42b9c6b4adfaa30d5d40ca2eea3921aa7f28) was served in cloud Chrome using the deterministic legal seed-3471 `coverage` replay. No source, sheet, player, timing, collision, damage or stat changes were made.
+
+- [Accepted tell](stag/stag-phase-change-tell-tick-958.jpg): exact tick 958, five masks, 600 boss HP. The generated raised Stag pose and teal antler flame clearly signal the transition against the dark observatory. The unchanged supplied Knight is fully visible beside the boss, with no overlap or clipping. At this entry boundary the expanding dial has radius zero by design, so no live damage band is implied.
+- [Accepted active](stag/stag-phase-change-active-tick-1040.jpg): exact tick 1040, five masks, 600 boss HP. The original generated transparent dial sheet supplies the large teal/brass clock pulse. It remains centered on the Stag; its frame, spokes and two thin supplemental outlines make the exact 48-pixel collision band readable. The dial intentionally extends past the floor edge as a world-space ring, while the boss, Knight, arena and health UI remain legible.
+- [Accepted recovery](stag/stag-phase-change-recovery-tick-1130.jpg): exact tick 1130, five masks, 600 boss HP. The phase dial and collision outlines have cleared completely. The Stag returns to its neutral generated silhouette, the unchanged Knight remains visually consistent, and no stale artwork suggests a live hitbox.
+
+Player health stayed at five masks at all three retained boundaries, and the replay status recorded no intervening damage. The previously retained exact inside/outside `phase-ring` boundary probe remains the programmatic collision evidence.
+
+Measured wall times were approximately 148.0 seconds to tell, 163.8 seconds to active, and 164.9 seconds to recovery. Hosted playback remained heavily throttled, so these captures do **not** establish normal-speed timing. One deterministic no-damage transition does not establish nearby timing tolerance, multi-seed fairness, absence of safe spots, or a legal victory. Browser logs contained no game-page errors; only cloud-extension metadata errors were observed.
+
+This completes the retained tell/active/recovery visual matrix for the Pendulum Stag's attacks and phase transition. It does not complete the encounter acceptance checklist: normal-speed browser play, legal imperfect and zero-damage victories, multi-seed/timing-variation fairness, death/retry/victory flows, and final full-regression/uniqueness review remain open.
+
 ## Status
 
 This is capture infrastructure, not encounter acceptance. No visual checklist item is newly passed until each resulting frame is retained and visually reviewed. Pendulum Stag and the roster remain **0/12 verified**.
