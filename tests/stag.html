@@ -19,13 +19,14 @@ const pauseForCapture=()=>{
  byId('game').dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',bubbles:true,cancelable:true}));
  byId('game').dispatchEvent(new KeyboardEvent('keyup',{code:'Escape',bubbles:true,cancelable:true}));
 };
-for(const name of ['hitless','imperfect','coverage','idle']){
+for(const name of ['hitless','hitlessSeed1','imperfect','coverage','idle']){
  const button=document.createElement('button');
  button.style='background:#164c50;padding:7px;margin-right:9px';
  button.textContent=name;
  button.onclick=()=>{
   if(!byId('loading').classList.contains('hidden')||byId('title').classList.contains('hidden'))return;
-  if(query.get('stagSeed')!=='3471'){query.set('stagSeed','3471');location.search=query;return}
+  const replaySeed=String(stagInputs[name]?.seed??3471);
+  if(query.get('stagSeed')!==replaySeed){query.set('stagSeed',replaySeed);location.search=query;return}
   const select=byId('boss-select');select.value='pendulum-stag';select.dispatchEvent(new Event('change'));
   cursor=0;run=name;captured=false;captureMatches=0;lastCaptureKey='';document.body.classList.remove('capture-frame');startTime=performance.now();byId('start').click();
  };
@@ -57,4 +58,5 @@ function showState(){
 }
 showState();
 </script>
+
 
