@@ -1,0 +1,67 @@
+[
+  {
+    "path": "abyss-shriek.png",
+    "gitBlob": "b6bb9d136b9e2e58dc0798486f473b8202f7db87",
+    "matchesMain": true
+  },
+  {
+    "path": "asset-data-01.js",
+    "gitBlob": "616a965f1104edb23b31cc9d95a21fec5a4b9170",
+    "matchesMain": true
+  },
+  {
+    "path": "asset-data-02.js",
+    "gitBlob": "651e78701a02915dda19336589bc9e25ce421611",
+    "matchesMain": true
+  },
+  {
+    "path": "asset-data-03.js",
+    "gitBlob": "a06ae14d1b17e43eaf9b5d3a890d339b1c7d2352",
+    "matchesMain": true
+  },
+  {
+    "path": "asset-data-04.js",
+    "gitBlob": "409365886542e178aeeabe1d4bfe554fc690d686",
+    "matchesMain": true
+  },
+  {
+    "path": "atlas.json",
+    "gitBlob": "5a8fd4d95e96ee6ae5224cc31e136f7460946e4f",
+    "matchesMain": true
+  },
+  {
+    "path": "descending-dark.png",
+    "gitBlob": "d53467af716cea1a9cae44352f138a9f5a8e3712",
+    "matchesMain": true
+  },
+  {
+    "path": "effects.png",
+    "gitBlob": "634a0d164ba5c7a79cda8084f0d812207a7ef0a6",
+    "matchesMain": true
+  },
+  {
+    "path": "knight.png",
+    "gitBlob": "b8935271b3b19a9af65bc50cfceb07997b705bd3",
+    "matchesMain": true
+  },
+  {
+    "path": "shade-dash.png",
+    "gitBlob": "b3f5ebf52c296f51b8dde4fd61b38aabacb54d4a",
+    "matchesMain": true
+  },
+  {
+    "path": "shade-soul.png",
+    "gitBlob": "0ee0ca85b5de072a4ef9fe0eb08f2ef7a2e691b7",
+    "matchesMain": true
+  },
+  {
+    "path": "simulation.js",
+    "gitBlob": "8e911cb916e6da0bdc63dc101ade16bc9bd3fce5",
+    "matchesMain": true
+  },
+  {
+    "path": "wings.png",
+    "gitBlob": "e6ee3b99b66e69210a925fc2614ffb586d82e174",
+    "matchesMain": true
+  }
+]

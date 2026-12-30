@@ -1,0 +1,54 @@
+{
+  "commit": "18bde06835525cd1d527de7ca7b6b2afce8f7ccf",
+  "measured": {
+    "browserHitless": {
+      "seed": 3471,
+      "mode": "won",
+      "tick": 2215,
+      "hp": 5,
+      "damage": 0,
+      "bossHp": 0,
+      "wallSeconds": 298.23,
+      "ticksPerWallSecond": 7.43,
+      "normalCadencePercent": 6.19,
+      "normalSpeed": false
+    },
+    "retry": {
+      "mode": "intro",
+      "tick": 6,
+      "hp": 5,
+      "damage": 0,
+      "bossHp": 1200,
+      "hazards": 0
+    },
+    "legacy": {
+      "selected": true,
+      "startEnabled": true,
+      "summary": "The original fight, preserved unchanged."
+    },
+    "programmatic": {
+      "playerTraceTicks": 1440,
+      "abilityTraceTicks": 540,
+      "collisionKinds": [
+        "pendulum",
+        "gear",
+        "lane",
+        "phase-ring"
+      ],
+      "idleDeaths": 12,
+      "variationTrials": 21
+    }
+  },
+  "blockers": [
+    "cloud browser throttled",
+    "local Chromium binary missing",
+    "Playwright browser CDN unavailable"
+  ],
+  "acceptance": {
+    "verifiedBosses": 0,
+    "totalBosses": 12,
+    "normalSpeed": false,
+    "fairness": false,
+    "imperfectBrowserVictory": false
+  }
+}
